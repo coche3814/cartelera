@@ -38,7 +38,7 @@ content:
           - { name: cargo, label: Cargo (ej. Coordinador del cuerpo de ancianos), type: string }
           - { name: nombre, label: Nombre, type: string }
       - name: grupos
-        label: Grupos de servicio
+        label: Grupos de Servicio / Salidas al Servicio del Campo
         type: object
         list: true
         fields:
