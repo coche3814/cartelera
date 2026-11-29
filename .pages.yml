@@ -44,6 +44,8 @@ content:
         fields:
           - { name: nombre, label: Nombre del grupo (ej. Grupo 1), type: string }
           - { name: encargado, label: Encargado, type: string }
+          - { name: auxiliar, label: Auxiliar, type: string }
+          - { name: territorio, label: Territorio (uno por línea), type: text }
           - { name: integrantes, label: Integrantes (uno por línea), type: text }
       - name: semanas
         label: Semanas
