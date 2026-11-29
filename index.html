@@ -39,6 +39,7 @@ nav[hidden]{display:none}
 .fila{padding:.7rem 1rem}
 h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
+.imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
 .adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
 .cargo{font-size:.85rem;color:#6b7a8d}
 .nom{font-weight:700;color:var(--azul)}
@@ -65,7 +66,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
 (function(){
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function url(p){return new URL(String(p).replace(/^\/+/,""),location.href).href;}
-  function adj(a){return a?'<a class="adjunto" href="'+esc(url(a))+'" target="_blank" rel="noopener">Ver archivo adjunto</a>':"";}
+  function adj(a){if(!a)return "";var u=esc(url(a));if(/\.(jpe?g|png|webp|gif)$/i.test(a))return '<a href="'+u+'" target="_blank" rel="noopener"><img class="imgcarta" src="'+u+'" alt="Documento adjunto"></a>';return '<a class="adjunto" href="'+u+'" target="_blank" rel="noopener">Ver archivo adjunto</a>';}
   function sinTexto(t){return '<p class="vacio">'+t+'</p>';}
   var hamb=document.getElementById("hamb"),menu=document.getElementById("menu");
   function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);}
@@ -94,7 +95,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var secs=[
       ["Conferencias y asignaciones por grupos",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
-      ["Cartas de la sucursal",cartas(lista(d,"cartas")),"Sin cartas por ahora."],
+      ["Cartas y anuncios",cartas(lista(d,"cartas")),"Sin cartas ni anuncios por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Grupos de servicio",grupos(lista(d,"grupos")),"Sin información por ahora."]
     ];
