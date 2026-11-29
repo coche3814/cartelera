@@ -41,6 +41,14 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
 .imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
 .adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
+.sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);font-weight:700;margin:.9rem 0 .35rem}
+.sub:first-child{margin-top:.2rem}
+.cuadro{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.celda{padding:.5rem .65rem;border-bottom:1px solid var(--borde);border-right:1px solid var(--borde);min-width:0}
+.celda:nth-child(2n){border-right:0}
+.celda:nth-last-child(-n+2):nth-child(odd),.celda:last-child{border-bottom:0}
+.celda .cargo{font-size:.75rem;line-height:1.2}
+.celda .nom{font-size:.9rem;line-height:1.3;margin-top:.1rem}
 .cargo{font-size:.85rem;color:#6b7a8d}
 .nom{font-weight:700;color:var(--azul)}
 .integrantes{margin-top:.3rem;font-size:.92rem;white-space:pre-line}
@@ -82,9 +90,16 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     }).join("");
   }
   function organigrama(l){
-    return l.map(function(o){
-      return '<div class="fila"><p class="cargo">'+esc(o.cargo)+'</p><p class="nom">'+esc(o.nombre)+'</p></div>';
-    }).join("");
+    var ult=null,out="",abierto=false;
+    l.forEach(function(o){
+      if(o.seccion!==ult||!abierto){
+        if(abierto)out+='</div>';
+        if(o.seccion)out+='<h3 class="sub">'+esc(o.seccion)+'</h3>';
+        out+='<div class="cuadro">';abierto=true;ult=o.seccion;
+      }
+      out+='<div class="celda"><p class="cargo">'+esc(o.cargo)+'</p><p class="nom">'+esc(o.nombre).replace(/\n/g,"<br>")+'</p></div>';
+    });
+    return out+(abierto?'</div>':'');
   }
   function grupos(l){
     return l.map(function(g){
