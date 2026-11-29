@@ -27,6 +27,7 @@ content:
         fields:
           - { name: titulo, label: Título de la carta o anuncio, type: string }
           - { name: fecha, label: Fecha (ej. 29 de noviembre de 2026), type: string }
+          - { name: vence, label: "Vence el (opcional; el anuncio se oculta al día siguiente)", type: date }
           - { name: texto, label: Texto o resumen (opcional), type: text }
           - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
       - name: organigrama
