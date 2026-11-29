@@ -81,9 +81,9 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
 <body>
 <header>
   <div><h1>Cartelera virtual</h1><p>Congregación Coche #3814</p></div>
-  <button id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <button id="hamb" aria-label="Abrir menú" aria-expanded="true" aria-controls="menu"><span></span></button>
 </header>
-<nav id="menu" hidden></nav>
+<nav id="menu"></nav>
 <main>
   <div id="avisos"></div>
   <p class="intro" id="intro">Cargando…</p>
@@ -96,7 +96,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   function adj(a){if(!a)return "";var u=esc(url(a));if(/\.(jpe?g|png|webp|gif)$/i.test(a))return '<a href="'+u+'" target="_blank" rel="noopener"><img class="imgcarta" src="'+u+'" alt="Documento adjunto"></a>';return '<a class="adjunto" href="'+u+'" target="_blank" rel="noopener">Ver archivo adjunto</a>';}
   function sinTexto(t){return '<p class="vacio">'+t+'</p>';}
   var hamb=document.getElementById("hamb"),menu=document.getElementById("menu");
-  function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);}
+  function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);var i=document.getElementById("intro");if(i)i.textContent=o?"Toca una sección para ver su contenido.":"Toca el menú \u2630 para ver las secciones.";}
   hamb.addEventListener("click",function(){abrir(menu.hidden);});
   function discursos(l){
     return l.map(function(s){
@@ -150,7 +150,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
         return '<article class="aviso"><h2 class="t">'+esc(a.titulo)+'</h2>'+(a.fecha?'<p class="fecha">'+esc(a.fecha)+'</p>':'')+(a.texto?'<p>'+esc(a.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(a.archivo)+'</article>';
       }).join("");
     }
-    document.getElementById("intro").textContent="Toca el menú ☰ para ver las secciones.";
+    document.getElementById("intro").textContent="Toca una sección para ver su contenido.";
     if(d.actualizado)document.getElementById("pie").textContent="Actualizado el "+d.actualizado;
     menu.querySelectorAll(".cab").forEach(function(c){
       c.addEventListener("click",function(){
