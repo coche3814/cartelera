@@ -203,5 +203,19 @@
   <footer>
     Actualizado el 29 de noviembre de 2026
   </footer>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.semanas||!d.semanas.length)return;
+    var m=document.querySelector("main"),h='<p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>\n';
+    d.semanas.forEach(function(s){
+      h+='<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>\n';
+    });
+    m.innerHTML=h;
+    var f=document.querySelector("footer");if(f&&d.actualizado)f.textContent="Actualizado el "+d.actualizado;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
