@@ -128,6 +128,19 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
         +(ints.length?'<p class="cargo gcab">Integrantes ('+ints.length+')</p><ol class="gint">'+ints.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>':'')+'</details>';
     }).join("");
   }
+  function territorio(t){
+    if(!t)return "";
+    var out="";
+    if(t.limites){
+      var ls=String(t.limites).split("\n").filter(function(x){return x.trim();}).map(function(x){
+        var i=x.indexOf(":");
+        return "<p>"+(i>0?"<strong>"+esc(x.slice(0,i+1))+"</strong>"+esc(x.slice(i+1)):esc(x))+"</p>";
+      }).join("");
+      out+='<h3 class="sub">Límites del territorio</h3><article class="carta">'+ls+'</article>';
+    }
+    if(t.archivo)out+='<h3 class="sub">Mapa del territorio</h3><article class="carta">'+adj(t.archivo)+'</article>';
+    return out;
+  }
   function lista(d,k){return (d[k]&&d[k].length)?d[k]:[];}
   function vigente(c){if(!c.vence)return true;var hoy=new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);return c.vence>=hoy;}
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
@@ -138,6 +151,8 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Grupos de Servicio / Salidas al Servicio del Campo",
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
         +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."]
+,
+      ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
@@ -162,7 +177,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     });
     var hs=location.hash.replace("#","");
     if(hs==="menu")abrir(true);
-    if(/^s[1-4]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+    if(/^s[1-5]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
     document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
