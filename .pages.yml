@@ -57,6 +57,12 @@ content:
           - { name: fecha, label: Fecha o semana (opcional), type: string }
           - { name: texto, label: Texto o resumen (opcional), type: text }
           - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
+      - name: territorio
+        label: Territorio de la Congregación
+        type: object
+        fields:
+          - { name: limites, label: Límites del territorio (una línea por punto cardinal, ej. Norte: Calle tal), type: text }
+          - { name: archivo, label: Imagen del mapa del territorio, type: file }
       - name: semanas
         label: Semanas
         type: object
