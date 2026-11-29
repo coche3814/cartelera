@@ -21,11 +21,11 @@ content:
           - { name: texto, label: Texto del aviso, type: text }
           - { name: archivo, label: Archivo adjunto (opcional), type: file }
       - name: cartas
-        label: Cartas de la sucursal (la más reciente primero)
+        label: Cartas y anuncios (el más reciente primero)
         type: object
         list: true
         fields:
-          - { name: titulo, label: Título de la carta, type: string }
+          - { name: titulo, label: Título de la carta o anuncio, type: string }
           - { name: fecha, label: Fecha (ej. 29 de noviembre de 2026), type: string }
           - { name: texto, label: Texto o resumen (opcional), type: text }
           - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
