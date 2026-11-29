@@ -59,7 +59,108 @@
       "archivo": "media/1-aviso-visita-superintendente-circuito.jpg"
     }
   ],
-  "organigrama": [],
+  "organigrama": [
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Secretario",
+      "nombre": "Eduardo Rojas"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Consejero Aux",
+      "nombre": "—"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Conductor de la Atalaya",
+      "nombre": "Edikson Barrera"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Sup. Vida y Ministerio",
+      "nombre": "Eduardo Rojas"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Auxiliar del C/Atalaya",
+      "nombre": "—"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Sup. de Servicio",
+      "nombre": "Edikson Barrera"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "Arreglo de Conferencias",
+      "nombre": "Orángel Gómez\nAux: Gabriel Useche"
+    },
+    {
+      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+      "cargo": "CCA",
+      "nombre": "Orángel Gómez"
+    },
+    {
+      "seccion": "Siervos ministeriales",
+      "cargo": "1",
+      "nombre": "Gabriel Useche"
+    },
+    {
+      "seccion": "Siervos ministeriales",
+      "cargo": "2",
+      "nombre": "Hilario Pacheco"
+    },
+    {
+      "seccion": "Superintendentes y auxiliares de grupos",
+      "cargo": "1",
+      "nombre": "Edikson Barrera - Gabriel Useche"
+    },
+    {
+      "seccion": "Superintendentes y auxiliares de grupos",
+      "cargo": "2",
+      "nombre": "Eduardo Rojas - Hilario Pacheco"
+    },
+    {
+      "seccion": "Superintendentes y auxiliares de grupos",
+      "cargo": "3",
+      "nombre": "Gerardo Sánchez - Orángel Gómez"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Cartelera",
+      "nombre": "Orángel Gómez"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Pubs.",
+      "nombre": "José Useche"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Sonido",
+      "nombre": "Enmanuel Sánchez\nGabriel Useche"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Mantenimiento",
+      "nombre": "José Mata"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Cuentas",
+      "nombre": "José Useche"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Territorios",
+      "nombre": "Gerardo Sánchez\nHilario Pacheco"
+    },
+    {
+      "seccion": "Responsabilidades en los departamentos",
+      "cargo": "Acomodadores",
+      "nombre": "José Gregorio Mata"
+    }
+  ],
   "grupos": [],
   "avisos": []
 }
