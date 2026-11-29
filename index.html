@@ -58,6 +58,7 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .grupo[open] summary{background:var(--azul-claro)}
 .gdatos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;padding:.6rem .9rem .2rem}
 .gdatos .cargo{font-size:.75rem}.gdatos .nom{font-size:.9rem}
+.gsal{padding:0 .9rem .6rem}
 .gterr{grid-column:1/-1}
 .gcab{padding:.4rem .9rem 0;font-size:.75rem}
 .gint{list-style:none;columns:2;column-gap:.8rem;padding:.2rem .9rem .8rem;margin:0;counter-reset:n}
@@ -130,7 +131,9 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Conferencias y asignaciones por grupos",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
       ["Cartas y anuncios",cartas(lista(d,"cartas")),"Sin cartas ni anuncios por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
-      ["Grupos de Servicio / Salidas al Servicio del Campo",grupos(lista(d,"grupos")),"Sin información por ahora."]
+      ["Grupos de Servicio / Salidas al Servicio del Campo",
+        '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
+        +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
