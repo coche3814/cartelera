@@ -4,16 +4,19 @@
     {
       "titulo": "Aviso de la visita del superintendente de circuito",
       "fecha": "Visita: 23 al 28 de febrero de 2027",
+      "vence": "2027-02-28",
       "archivo": "/media/1-aviso-visita-superintendente-circuito.jpg"
     },
     {
       "titulo": "Asignación de asamblea regional",
       "fecha": "Asamblea: 21 al 23 de mayo de 2027",
+      "vence": "2027-05-23",
       "archivo": "/media/3-anuncio-asamblea-regional-21al23may2027.jpg"
     },
     {
       "titulo": "Arreglos de almuerzo para la Escuela del Servicio de Precursor 2026 en Coche",
       "fecha": "Escuela: 21 al 26 de diciembre de 2026",
+      "vence": "2026-12-26",
       "archivo": "/media/4-anuncio-almuerzo-escuela-precursor-coche-dic2026.jpg"
     }
   ],
