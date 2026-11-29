@@ -11,6 +11,15 @@ content:
       - name: actualizado
         label: Fecha de actualización (ej. 29 de noviembre de 2026)
         type: string
+      - name: avisos
+        label: Avisos (dejar vacío si no hay ninguno; no se muestra nada)
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título del aviso, type: string }
+          - { name: fecha, label: Fecha del aviso (ej. 29 de noviembre de 2026), type: string }
+          - { name: texto, label: Texto del aviso, type: text }
+          - { name: archivo, label: Archivo adjunto (opcional), type: file }
       - name: semanas
         label: Semanas
         type: object
