@@ -5,155 +5,125 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cartelera virtual — Congregación Coche #3814</title>
 <style>
-  :root {
-    --azul: #1f3a5f;
-    --azul-claro: #eef3f9;
-    --texto: #24303f;
-    --borde: #d8e0ea;
-    --pin: #c0392b;
-    --dorado: #f7dc6f;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--azul-claro);
-    color: var(--texto);
-    line-height: 1.6;
-  }
-  header {
-    background: var(--azul);
-    color: #fff;
-    text-align: center;
-    padding: 2rem 1rem 1.6rem;
-  }
-  header h1 {
-    font-size: 1.7rem;
-    letter-spacing: .02em;
-    font-weight: 700;
-  }
-  header p {
-    margin-top: .35rem;
-    font-size: 1.02rem;
-    opacity: .92;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 1.4rem 1rem 3rem;
-  }
-  .seccion-titulo {
-    font-size: .85rem;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    color: var(--azul);
-    font-weight: 700;
-    margin: 1.2rem 0 .7rem;
-  }
-  .aviso {
-    background: #fff;
-    border: 1px solid var(--borde);
-    border-left: 5px solid var(--pin);
-    border-radius: 8px;
-    padding: 1rem 1.1rem;
-    margin-bottom: .9rem;
-    box-shadow: 0 1px 3px rgba(31, 58, 95, .08);
-  }
-  .aviso h2 {
-    font-size: 1.12rem;
-    color: var(--azul);
-    margin-bottom: .25rem;
-  }
-  .aviso .fecha {
-    font-size: .82rem;
-    color: #6b7a8d;
-    margin-bottom: .5rem;
-  }
-  .aviso p { font-size: .98rem; }
-  .aviso p + p { margin-top: .5rem; }
-  .adjunto { display:inline-block; margin-top:.6rem; color: var(--azul); font-weight:700; }
-  .vacio {
-    background: #fff;
-    border: 1px dashed var(--borde);
-    border-radius: 8px;
-    padding: 1.4rem 1.1rem;
-    text-align: center;
-    color: #6b7a8d;
-    font-size: .95rem;
-  }
-  .discurso {
-    background: #fff;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(31, 58, 95, .08);
-  }
-  .discurso .dia {
-    background: var(--azul);
-    color: #fff;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: .55rem 1.1rem;
-  }
-  .discurso .cuerpo { padding: .8rem 1.1rem .9rem; }
-  .discurso .tema {
-    font-size: 1.08rem;
-    color: var(--azul);
-    font-weight: 700;
-    margin-bottom: .3rem;
-  }
-  .discurso .orador {
-    font-size: .97rem;
-    margin-bottom: .6rem;
-  }
-  .discurso .asignaciones {
-    border-top: 3px solid var(--dorado);
-    padding-top: .55rem;
-    font-size: .9rem;
-    color: #42536a;
-  }
-  .discurso .asignaciones p { margin: .1rem 0; }
-  .discurso .asignaciones strong { color: var(--texto); }
-  footer {
-    text-align: center;
-    font-size: .8rem;
-    color: #6b7a8d;
-    padding: 0 1rem 2rem;
-  }
+:root{--azul:#1f3a5f;--azul-claro:#eef3f9;--texto:#24303f;--borde:#d8e0ea;--dorado:#f7dc6f;--pin:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--azul-claro);color:var(--texto);line-height:1.6}
+header{background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;position:sticky;top:0;z-index:5}
+header h1{font-size:1.15rem;font-weight:700}
+header p{font-size:.85rem;opacity:.9}
+#hamb{background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+#hamb span,#hamb span:before,#hamb span:after{display:block;width:26px;height:3px;background:#fff;border-radius:2px;position:relative;margin:auto}
+#hamb span:before,#hamb span:after{content:"";position:absolute;left:0}
+#hamb span:before{top:-8px}
+#hamb span:after{top:8px}
+nav{background:#fff;border-bottom:1px solid var(--borde);box-shadow:0 6px 14px rgba(31,58,95,.12);max-width:760px;margin:0 auto}
+nav[hidden]{display:none}
+.item{border-top:1px dotted #b9c4d2}
+.item:first-child{border-top:0}
+.cab{width:100%;display:flex;align-items:center;gap:.8rem;background:#fff;border:0;text-align:left;padding:1rem;font:inherit;color:var(--azul);font-weight:700;font-size:1.02rem;cursor:pointer}
+.num{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;background:var(--azul-claro);display:grid;place-items:center;font-size:.9rem}
+.tit{flex:1}
+.chev{width:12px;height:12px;border-right:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(45deg);transition:transform .2s;margin-right:.3rem}
+.cab[aria-expanded=true] .chev{transform:rotate(-135deg)}
+.cab[aria-expanded=true]{background:var(--azul-claro)}
+.panel{background:var(--azul-claro);padding:.6rem .9rem 1rem}
+.panel[hidden]{display:none}
+.discurso,.aviso,.carta,.fila{background:#fff;border:1px solid var(--borde);border-radius:8px;margin:.6rem 0;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.dia{background:var(--azul);color:#fff;font-weight:700;padding:.5rem 1rem}
+.cuerpo{padding:.8rem 1rem .9rem}
+.tema{font-size:1.05rem;color:var(--azul);font-weight:700;margin-bottom:.3rem}
+.orador{margin-bottom:.6rem;font-size:.95rem}
+.asignaciones{border-top:3px solid var(--dorado);padding-top:.55rem;font-size:.9rem;color:#42536a}
+.aviso{border-left:5px solid var(--pin);padding:.9rem 1rem}
+.carta{padding:.9rem 1rem}
+.fila{padding:.7rem 1rem}
+h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
+.fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
+.adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
+.cargo{font-size:.85rem;color:#6b7a8d}
+.nom{font-weight:700;color:var(--azul)}
+.integrantes{margin-top:.3rem;font-size:.92rem;white-space:pre-line}
+.vacio{background:#fff;border:1px dashed var(--borde);border-radius:8px;padding:1.2rem 1rem;text-align:center;color:#6b7a8d;font-size:.95rem;margin:.6rem 0}
+main{max-width:760px;margin:0 auto;padding:1rem}
+.intro{text-align:center;color:#42536a;padding:1.4rem 1rem}
+.seccion-titulo{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul);font-weight:700;margin:.4rem 0}
+footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
 </style>
 </head>
 <body>
-  <header>
-    <h1>Cartelera virtual</h1>
-    <p>Congregación Coche #3814</p>
-  </header>
-  <main id="contenido">
-    <p class="vacio" id="estado">Cargando programa…</p>
-  </main>
-  <footer id="pie"></footer>
+<header>
+  <div><h1>Cartelera virtual</h1><p>Congregación Coche #3814</p></div>
+  <button id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+</header>
+<nav id="menu" hidden></nav>
+<main>
+  <div id="avisos"></div>
+  <p class="intro" id="intro">Cargando…</p>
+</main>
+<footer id="pie"></footer>
 <script>
 (function(){
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function url(p){return new URL(String(p).replace(/^\/+/,""),location.href).href;}
+  function adj(a){return a?'<a class="adjunto" href="'+esc(url(a))+'" target="_blank" rel="noopener">Ver archivo adjunto</a>':"";}
+  function sinTexto(t){return '<p class="vacio">'+t+'</p>';}
+  var hamb=document.getElementById("hamb"),menu=document.getElementById("menu");
+  function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);}
+  hamb.addEventListener("click",function(){abrir(menu.hidden);});
+  function discursos(l){
+    return l.map(function(s){
+      return '<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
+    }).join("");
+  }
+  function cartas(l){
+    return l.map(function(c){
+      return '<article class="carta"><h2 class="t">'+esc(c.titulo)+'</h2>'+(c.fecha?'<p class="fecha">'+esc(c.fecha)+'</p>':'')+(c.texto?'<p>'+esc(c.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(c.archivo)+'</article>';
+    }).join("");
+  }
+  function organigrama(l){
+    return l.map(function(o){
+      return '<div class="fila"><p class="cargo">'+esc(o.cargo)+'</p><p class="nom">'+esc(o.nombre)+'</p></div>';
+    }).join("");
+  }
+  function grupos(l){
+    return l.map(function(g){
+      return '<div class="fila"><p class="nom">'+esc(g.nombre)+'</p>'+(g.encargado?'<p class="cargo">Encargado: '+esc(g.encargado)+'</p>':'')+(g.integrantes?'<p class="integrantes">'+esc(g.integrantes)+'</p>':'')+'</div>';
+    }).join("");
+  }
+  function lista(d,k){return (d[k]&&d[k].length)?d[k]:[];}
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var secs=[
+      ["Conferencias y asignaciones por grupos",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
+      ["Cartas de la sucursal",cartas(lista(d,"cartas")),"Sin cartas por ahora."],
+      ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
+      ["Grupos de servicio",grupos(lista(d,"grupos")),"Sin información por ahora."]
+    ];
     var h="";
-    if(d.avisos&&d.avisos.length){
-      h+='<p class="seccion-titulo">Avisos</p>';
-      d.avisos.forEach(function(a){
-        h+='<article class="aviso"><h2>'+esc(a.titulo)+'</h2>'+(a.fecha?'<p class="fecha">'+esc(a.fecha)+'</p>':'')+(a.texto?'<p>'+esc(a.texto).replace(/\n/g,'<br>')+'</p>':'')+(a.archivo?'<a class="adjunto" href="'+esc(url(a.archivo))+'" target="_blank" rel="noopener">Ver archivo adjunto</a>':'')+'</article>';
-      });
+    secs.forEach(function(s,i){
+      var n=i+1;
+      h+='<div class="item"><button class="cab" aria-expanded="false" aria-controls="p'+n+'"><span class="num">'+n+'</span><span class="tit">'+s[0]+'</span><span class="chev" aria-hidden="true"></span></button><div class="panel" id="p'+n+'" hidden>'+(s[1]||sinTexto(s[2]))+'</div></div>';
+    });
+    menu.innerHTML=h;
+    var av=lista(d,"avisos");
+    if(av.length){
+      document.getElementById("avisos").innerHTML='<p class="seccion-titulo">Avisos</p>'+av.map(function(a){
+        return '<article class="aviso"><h2 class="t">'+esc(a.titulo)+'</h2>'+(a.fecha?'<p class="fecha">'+esc(a.fecha)+'</p>':'')+(a.texto?'<p>'+esc(a.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(a.archivo)+'</article>';
+      }).join("");
     }
-    if(d.semanas&&d.semanas.length){
-      h+='<p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>';
-      d.semanas.forEach(function(s){
-        h+='<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
-      });
-    }
-    if(!h)throw 0;
-    document.getElementById("contenido").innerHTML=h;
+    document.getElementById("intro").textContent="Toca el menú ☰ para ver las secciones.";
     if(d.actualizado)document.getElementById("pie").textContent="Actualizado el "+d.actualizado;
+    menu.querySelectorAll(".cab").forEach(function(c){
+      c.addEventListener("click",function(){
+        var abierto=c.getAttribute("aria-expanded")==="true";
+        menu.querySelectorAll(".cab").forEach(function(x){x.setAttribute("aria-expanded","false");document.getElementById(x.getAttribute("aria-controls")).hidden=true;});
+        if(!abierto){c.setAttribute("aria-expanded","true");document.getElementById(c.getAttribute("aria-controls")).hidden=false;}
+      });
+    });
+    var hs=location.hash.replace("#","");
+    if(hs==="menu")abrir(true);
+    if(/^s[1-4]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
-    document.getElementById("estado").textContent="No se pudo cargar el programa. Actualiza la página o intenta de nuevo en unos minutos.";
+    document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
 })();
 </script>
