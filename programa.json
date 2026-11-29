@@ -161,6 +161,28 @@
       "nombre": "José Gregorio Mata"
     }
   ],
-  "grupos": [],
+  "grupos": [
+    {
+      "nombre": "Grupo 1",
+      "encargado": "Edikson Barrera",
+      "auxiliar": "Gabriel Useche",
+      "territorio": "Res. Hipódromo\nRes. La Rinconada",
+      "integrantes": "Natacha de Barrera\nAna Uzcátegui\nJaneth Useche\nJosé Useche\nMercedes de Useche\nFlor de Cedeño\nJosmar Blanco\nCelia Moreno\nKarina Mendoza\nSilvia González\nYusmely Rangel\nMirna Figuera\nHaydee de Lizardo\nBelkis Montero\nJosefa Bravo\nElpidio Jesús Gil\nLedys Terán\nMarleni Salas\nYosmary Díaz"
+    },
+    {
+      "nombre": "Grupo 2",
+      "encargado": "Eduardo Rojas",
+      "auxiliar": "Hilario Pacheco",
+      "territorio": "Cacique Tiuna",
+      "integrantes": "Yenifer de Rojas\nEwuanyeli Rojas\nLucy León\nCarmen Rangel\nBeatriz de las Salas\nMaría de Duarte\nGénesis Sánchez\nEnmanuel Sánchez\nIrene de Pacheco\nHilario Pacheco\nJerry La Cruz\nMiriam Argueta\nJesús Ruíz\nAlwin De Ruíz\nBenjamin Lanten\nSamuel Lanten\nAsly Machado\nMaryuri de Machado\nEdita Vivas\nAna Oviedo de Oropeza"
+    },
+    {
+      "nombre": "Grupo 3",
+      "encargado": "Gerardo Sánchez",
+      "auxiliar": "Orángel Gómez",
+      "territorio": "El Estanque",
+      "integrantes": "Santiago Gómez\nJenny de Gómez\nCarmen Andrade\nAngelica de Blanco\nClarisa Blanco\nDalia de Blanco\nMagalys Camacho\nRosa Carrillo\nJaneth Dumont\nNancy de Fermín\nGardenia de Mata\nJosé Gregorio Mata\nMaribel de Nuñez\nRebeca Quijada\nAraceli de Sánchez\nAna Tovar\nMaría Ayala\nJeanete Cedeño\nBeatriz de Colmenares\nElayne de Gimenez\nJazmín Ramírez\nLuis Lameda\nTeodomira Linares"
+    }
+  ],
   "avisos": []
 }
