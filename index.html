@@ -11,6 +11,7 @@
     --texto: #24303f;
     --borde: #d8e0ea;
     --pin: #c0392b;
+    --dorado: #f7dc6f;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -78,6 +79,40 @@
     color: #6b7a8d;
     font-size: .95rem;
   }
+  .discurso {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(31, 58, 95, .08);
+  }
+  .discurso .dia {
+    background: var(--azul);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: .55rem 1.1rem;
+  }
+  .discurso .cuerpo { padding: .8rem 1.1rem .9rem; }
+  .discurso .tema {
+    font-size: 1.08rem;
+    color: var(--azul);
+    font-weight: 700;
+    margin-bottom: .3rem;
+  }
+  .discurso .orador {
+    font-size: .97rem;
+    margin-bottom: .6rem;
+  }
+  .discurso .asignaciones {
+    border-top: 3px solid var(--dorado);
+    padding-top: .55rem;
+    font-size: .9rem;
+    color: #42536a;
+  }
+  .discurso .asignaciones p { margin: .1rem 0; }
+  .discurso .asignaciones strong { color: var(--texto); }
   footer {
     text-align: center;
     font-size: .8rem;
@@ -92,13 +127,85 @@
     <p>Congregación Coche #3814</p>
   </header>
   <main>
+    <p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>
+
+    <article class="discurso">
+      <p class="dia">Domingo 29-11-2026</p>
+      <div class="cuerpo">
+        <p class="tema">Mantengamos nuestra confianza firme hasta el fin</p>
+        <p class="orador"><strong>Marco Márquez</strong> · Congregación Los Cedros</p>
+        <div class="asignaciones">
+          <p>Arreglo de hospitalidad: <strong>Grupo #3</strong></p>
+          <p>Preside: <strong>Gerardo Sánchez</strong></p>
+          <p>Lector de La Atalaya: <strong>José Useche</strong></p>
+          <p>Limpieza general: <strong>Grupo #1</strong></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="discurso">
+      <p class="dia">Domingo 06-12-2026</p>
+      <div class="cuerpo">
+        <p class="tema">¿Está este mundo destinado a la destrucción?</p>
+        <p class="orador"><strong>Juan José Cedeño</strong> · Congregación El Estanque</p>
+        <div class="asignaciones">
+          <p>Arreglo de hospitalidad: <strong>Grupo #1</strong></p>
+          <p>Preside: <strong>Edikson Barrera</strong></p>
+          <p>Lector de La Atalaya: <strong>Enmanuel Sánchez</strong></p>
+          <p>Limpieza general: <strong>Grupo #2</strong></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="discurso">
+      <p class="dia">Domingo 13-12-2026</p>
+      <div class="cuerpo">
+        <p class="tema">Medite en la palabra de Jehová y su creación</p>
+        <p class="orador"><strong>David Barrios</strong> · Congregación Sarria</p>
+        <div class="asignaciones">
+          <p>Arreglo de hospitalidad: <strong>Grupo #2</strong></p>
+          <p>Preside: <strong>Eduardo Rojas</strong></p>
+          <p>Lector de La Atalaya: <strong>Santiago Gómez</strong></p>
+          <p>Limpieza general: <strong>Grupo #3</strong></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="discurso">
+      <p class="dia">Domingo 20-12-2026</p>
+      <div class="cuerpo">
+        <p class="tema">Las responsabilidades y recompensas que tienen los padres</p>
+        <p class="orador"><strong>Erickson Infante</strong> · Congregación Los Cedros</p>
+        <div class="asignaciones">
+          <p>Arreglo de hospitalidad: <strong>Grupo #3</strong></p>
+          <p>Preside: <strong>Orángel Gómez</strong></p>
+          <p>Lector de La Atalaya: <strong>José Useche</strong></p>
+          <p>Limpieza general: <strong>Grupo #1</strong></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="discurso">
+      <p class="dia">Domingo 27-12-2026</p>
+      <div class="cuerpo">
+        <p class="tema">¿Anda usted por el camino que lleva a la vida eterna?</p>
+        <p class="orador"><strong>Edyson Flores</strong> · Congregación San José de los Altos</p>
+        <div class="asignaciones">
+          <p>Arreglo de hospitalidad: <strong>Grupo #1</strong></p>
+          <p>Preside: <strong>Hilario Pacheco</strong></p>
+          <p>Lector de La Atalaya: <strong>José Mata</strong></p>
+          <p>Limpieza general: <strong>Grupo #2</strong></p>
+        </div>
+      </div>
+    </article>
+
     <p class="seccion-titulo">Avisos fijados</p>
     <div class="vacio">
       Aún no hay avisos fijados. Cuando se publique el primero, aparecerá aquí.
     </div>
   </main>
   <footer>
-    Actualizado el 28 de noviembre de 2026
+    Actualizado el 29 de noviembre de 2026
   </footer>
 </body>
 </html>
