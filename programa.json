@@ -52,7 +52,13 @@
       "limpieza": "Grupo #2"
     }
   ],
-  "cartas": [],
+  "cartas": [
+    {
+      "titulo": "Aviso de la visita del superintendente de circuito",
+      "fecha": "Visita: 23 al 28 de febrero de 2027",
+      "archivo": "media/1-aviso-visita-superintendente-circuito.jpg"
+    }
+  ],
   "organigrama": [],
   "grupos": [],
   "avisos": []
