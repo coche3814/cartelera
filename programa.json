@@ -151,6 +151,10 @@
       "archivo": "/media/3-salidas-servicio-campo-30nov-06dic.jpg"
     }
   ],
+  "territorio": {
+    "limites": "Norte: Carretera Panamericana, Calle El Estanque, Av. Principal de Cochecito, Av. Guzmán Blanco, Calle 3, Av. Intercomunal del Valle.\nEste: Troncal 1, Autopista Valle - Coche.\nSur: Distribuidor La Rinconada, Calle al Poliedro.\nOeste: Carretera Panamericana.",
+    "archivo": "/media/territorio-congregacion-coche.jpg"
+  },
   "semanas": [
     {
       "dia": "Domingo 29-11-2026",
