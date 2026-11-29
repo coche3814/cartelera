@@ -20,6 +20,30 @@ content:
           - { name: fecha, label: Fecha del aviso (ej. 29 de noviembre de 2026), type: string }
           - { name: texto, label: Texto del aviso, type: text }
           - { name: archivo, label: Archivo adjunto (opcional), type: file }
+      - name: cartas
+        label: Cartas de la sucursal (la más reciente primero)
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título de la carta, type: string }
+          - { name: fecha, label: Fecha (ej. 29 de noviembre de 2026), type: string }
+          - { name: texto, label: Texto o resumen (opcional), type: text }
+          - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
+      - name: organigrama
+        label: Organigrama de la congregación
+        type: object
+        list: true
+        fields:
+          - { name: cargo, label: Cargo (ej. Coordinador del cuerpo de ancianos), type: string }
+          - { name: nombre, label: Nombre, type: string }
+      - name: grupos
+        label: Grupos de servicio
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre del grupo (ej. Grupo 1), type: string }
+          - { name: encargado, label: Encargado, type: string }
+          - { name: integrantes, label: Integrantes (uno por línea), type: text }
       - name: semanas
         label: Semanas
         type: object
