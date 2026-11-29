@@ -70,6 +70,7 @@
   }
   .aviso p { font-size: .98rem; }
   .aviso p + p { margin-top: .5rem; }
+  .adjunto { display:inline-block; margin-top:.6rem; color: var(--azul); font-weight:700; }
   .vacio {
     background: #fff;
     border: 1px dashed var(--borde);
@@ -126,95 +127,34 @@
     <h1>Cartelera virtual</h1>
     <p>Congregación Coche #3814</p>
   </header>
-  <main>
-    <p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>
-
-    <article class="discurso">
-      <p class="dia">Domingo 29-11-2026</p>
-      <div class="cuerpo">
-        <p class="tema">Mantengamos nuestra confianza firme hasta el fin</p>
-        <p class="orador"><strong>Marco Márquez</strong> · Congregación Los Cedros</p>
-        <div class="asignaciones">
-          <p>Arreglo de hospitalidad: <strong>Grupo #3</strong></p>
-          <p>Preside: <strong>Gerardo Sánchez</strong></p>
-          <p>Lector de La Atalaya: <strong>José Useche</strong></p>
-          <p>Limpieza general: <strong>Grupo #1</strong></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="discurso">
-      <p class="dia">Domingo 06-12-2026</p>
-      <div class="cuerpo">
-        <p class="tema">¿Está este mundo destinado a la destrucción?</p>
-        <p class="orador"><strong>Juan José Cedeño</strong> · Congregación El Estanque</p>
-        <div class="asignaciones">
-          <p>Arreglo de hospitalidad: <strong>Grupo #1</strong></p>
-          <p>Preside: <strong>Edikson Barrera</strong></p>
-          <p>Lector de La Atalaya: <strong>Enmanuel Sánchez</strong></p>
-          <p>Limpieza general: <strong>Grupo #2</strong></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="discurso">
-      <p class="dia">Domingo 13-12-2026</p>
-      <div class="cuerpo">
-        <p class="tema">Medite en la palabra de Jehová y su creación</p>
-        <p class="orador"><strong>David Barrios</strong> · Congregación Sarria</p>
-        <div class="asignaciones">
-          <p>Arreglo de hospitalidad: <strong>Grupo #2</strong></p>
-          <p>Preside: <strong>Eduardo Rojas</strong></p>
-          <p>Lector de La Atalaya: <strong>Santiago Gómez</strong></p>
-          <p>Limpieza general: <strong>Grupo #3</strong></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="discurso">
-      <p class="dia">Domingo 20-12-2026</p>
-      <div class="cuerpo">
-        <p class="tema">Las responsabilidades y recompensas que tienen los padres</p>
-        <p class="orador"><strong>Erickson Infante</strong> · Congregación Los Cedros</p>
-        <div class="asignaciones">
-          <p>Arreglo de hospitalidad: <strong>Grupo #3</strong></p>
-          <p>Preside: <strong>Orángel Gómez</strong></p>
-          <p>Lector de La Atalaya: <strong>José Useche</strong></p>
-          <p>Limpieza general: <strong>Grupo #1</strong></p>
-        </div>
-      </div>
-    </article>
-
-    <article class="discurso">
-      <p class="dia">Domingo 27-12-2026</p>
-      <div class="cuerpo">
-        <p class="tema">¿Anda usted por el camino que lleva a la vida eterna?</p>
-        <p class="orador"><strong>Edyson Flores</strong> · Congregación San José de los Altos</p>
-        <div class="asignaciones">
-          <p>Arreglo de hospitalidad: <strong>Grupo #1</strong></p>
-          <p>Preside: <strong>Hilario Pacheco</strong></p>
-          <p>Lector de La Atalaya: <strong>José Mata</strong></p>
-          <p>Limpieza general: <strong>Grupo #2</strong></p>
-        </div>
-      </div>
-    </article>
-
+  <main id="contenido">
+    <p class="vacio" id="estado">Cargando programa…</p>
   </main>
-  <footer>
-    Actualizado el 29 de noviembre de 2026
-  </footer>
+  <footer id="pie"></footer>
 <script>
 (function(){
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
-    if(!d||!d.semanas||!d.semanas.length)return;
-    var m=document.querySelector("main"),h='<p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>\n';
-    d.semanas.forEach(function(s){
-      h+='<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>\n';
-    });
-    m.innerHTML=h;
-    var f=document.querySelector("footer");if(f&&d.actualizado)f.textContent="Actualizado el "+d.actualizado;
-  }).catch(function(){});
+  function url(p){return new URL(String(p).replace(/^\/+/,""),location.href).href;}
+  fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var h="";
+    if(d.avisos&&d.avisos.length){
+      h+='<p class="seccion-titulo">Avisos</p>';
+      d.avisos.forEach(function(a){
+        h+='<article class="aviso"><h2>'+esc(a.titulo)+'</h2>'+(a.fecha?'<p class="fecha">'+esc(a.fecha)+'</p>':'')+(a.texto?'<p>'+esc(a.texto).replace(/\n/g,'<br>')+'</p>':'')+(a.archivo?'<a class="adjunto" href="'+esc(url(a.archivo))+'" target="_blank" rel="noopener">Ver archivo adjunto</a>':'')+'</article>';
+      });
+    }
+    if(d.semanas&&d.semanas.length){
+      h+='<p class="seccion-titulo">Programa de discursos públicos y asignaciones</p>';
+      d.semanas.forEach(function(s){
+        h+='<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
+      });
+    }
+    if(!h)throw 0;
+    document.getElementById("contenido").innerHTML=h;
+    if(d.actualizado)document.getElementById("pie").textContent="Actualizado el "+d.actualizado;
+  }).catch(function(){
+    document.getElementById("estado").textContent="No se pudo cargar el programa. Actualiza la página o intenta de nuevo en unos minutos.";
+  });
 })();
 </script>
 </body>
