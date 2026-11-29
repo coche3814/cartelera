@@ -1,0 +1,26 @@
+media:
+  input: media
+  output: /media
+content:
+  - name: programa
+    label: Programa de la cartelera
+    type: file
+    path: programa.json
+    format: json
+    fields:
+      - name: actualizado
+        label: Fecha de actualización (ej. 29 de noviembre de 2026)
+        type: string
+      - name: semanas
+        label: Semanas
+        type: object
+        list: true
+        fields:
+          - { name: dia, label: Día (ej. Domingo 29-11-2026), type: string }
+          - { name: tema, label: Tema del discurso, type: string }
+          - { name: orador, label: Orador, type: string }
+          - { name: congregacion, label: Congregación del orador, type: string }
+          - { name: hospitalidad, label: Arreglo de hospitalidad (ej. Grupo 3), type: string }
+          - { name: preside, label: Preside, type: string }
+          - { name: lector, label: Lector de La Atalaya, type: string }
+          - { name: limpieza, label: Limpieza general (ej. Grupo 1), type: string }
