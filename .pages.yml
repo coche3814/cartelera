@@ -38,7 +38,7 @@ content:
           - { name: cargo, label: Cargo (ej. Coordinador del cuerpo de ancianos), type: string }
           - { name: nombre, label: Nombre, type: string }
       - name: grupos
-        label: Grupos de Servicio / Salidas al Servicio del Campo
+        label: Grupos de servicio
         type: object
         list: true
         fields:
@@ -47,6 +47,15 @@ content:
           - { name: auxiliar, label: Auxiliar, type: string }
           - { name: territorio, label: Territorio (uno por línea), type: text }
           - { name: integrantes, label: Integrantes (uno por línea), type: text }
+      - name: salidas
+        label: Salidas al Servicio del Campo
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título (ej. Salidas de la semana), type: string }
+          - { name: fecha, label: Fecha o semana (opcional), type: string }
+          - { name: texto, label: Texto o resumen (opcional), type: text }
+          - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
       - name: semanas
         label: Semanas
         type: object
