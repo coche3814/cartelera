@@ -34,6 +34,7 @@ content:
         type: object
         list: true
         fields:
+          - { name: seccion, label: Sección (ej. Siervos ministeriales; repetir igual en cada fila de la misma sección), type: string }
           - { name: cargo, label: Cargo (ej. Coordinador del cuerpo de ancianos), type: string }
           - { name: nombre, label: Nombre, type: string }
       - name: grupos
