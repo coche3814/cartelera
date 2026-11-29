@@ -1,62 +1,15 @@
 {
   "actualizado": "29 de noviembre de 2026",
-  "semanas": [
-    {
-      "dia": "Domingo 29-11-2026",
-      "tema": "Mantengamos nuestra confianza firme hasta el fin",
-      "orador": "Marco Márquez",
-      "congregacion": "Los Cedros",
-      "hospitalidad": "Grupo #3",
-      "preside": "Gerardo Sánchez",
-      "lector": "José Useche",
-      "limpieza": "Grupo #1"
-    },
-    {
-      "dia": "Domingo 06-12-2026",
-      "tema": "¿Está este mundo destinado a la destrucción?",
-      "orador": "Juan José Cedeño",
-      "congregacion": "El Estanque",
-      "hospitalidad": "Grupo #1",
-      "preside": "Edikson Barrera",
-      "lector": "Enmanuel Sánchez",
-      "limpieza": "Grupo #2"
-    },
-    {
-      "dia": "Domingo 13-12-2026",
-      "tema": "Medite en la palabra de Jehová y su creación",
-      "orador": "David Barrios",
-      "congregacion": "Sarria",
-      "hospitalidad": "Grupo #2",
-      "preside": "Eduardo Rojas",
-      "lector": "Santiago Gómez",
-      "limpieza": "Grupo #3"
-    },
-    {
-      "dia": "Domingo 20-12-2026",
-      "tema": "Las responsabilidades y recompensas que tienen los padres",
-      "orador": "Erickson Infante",
-      "congregacion": "Los Cedros",
-      "hospitalidad": "Grupo #3",
-      "preside": "Orángel Gómez",
-      "lector": "José Useche",
-      "limpieza": "Grupo #1"
-    },
-    {
-      "dia": "Domingo 27-12-2026",
-      "tema": "¿Anda usted por el camino que lleva a la vida eterna?",
-      "orador": "Edyson Flores",
-      "congregacion": "San José de los Altos",
-      "hospitalidad": "Grupo #1",
-      "preside": "Hilario Pacheco",
-      "lector": "José Mata",
-      "limpieza": "Grupo #2"
-    }
-  ],
   "cartas": [
     {
       "titulo": "Aviso de la visita del superintendente de circuito",
       "fecha": "Visita: 23 al 28 de febrero de 2027",
-      "archivo": "media/1-aviso-visita-superintendente-circuito.jpg"
+      "archivo": "/media/1-aviso-visita-superintendente-circuito.jpg"
+    },
+    {
+      "titulo": "Asignación de asamblea regional",
+      "fecha": "Asamblea: 21 al 23 de mayo de 2027",
+      "archivo": "/media/1-anuncio-asamblea-regional-21al23may2027.jpg"
     }
   ],
   "organigrama": [
@@ -184,11 +137,62 @@
       "integrantes": "Santiago Gómez\nJenny de Gómez\nCarmen Andrade\nAngelica de Blanco\nClarisa Blanco\nDalia de Blanco\nMagalys Camacho\nRosa Carrillo\nJaneth Dumont\nNancy de Fermín\nGardenia de Mata\nJosé Gregorio Mata\nMaribel de Nuñez\nRebeca Quijada\nAraceli de Sánchez\nAna Tovar\nMaría Ayala\nJeanete Cedeño\nBeatriz de Colmenares\nElayne de Gimenez\nJazmín Ramírez\nLuis Lameda\nTeodomira Linares"
     }
   ],
-  "avisos": [],
   "salidas": [
     {
       "titulo": "Servicio del campo del 30/11/26 al 06/12/26",
-      "archivo": "media/3-salidas-servicio-campo-30nov-06dic.jpg"
+      "archivo": "/media/3-salidas-servicio-campo-30nov-06dic.jpg"
+    }
+  ],
+  "semanas": [
+    {
+      "dia": "Domingo 29-11-2026",
+      "tema": "Mantengamos nuestra confianza firme hasta el fin",
+      "orador": "Marco Márquez",
+      "congregacion": "Los Cedros",
+      "hospitalidad": "Grupo #3",
+      "preside": "Gerardo Sánchez",
+      "lector": "José Useche",
+      "limpieza": "Grupo #1"
+    },
+    {
+      "dia": "Domingo 06-12-2026",
+      "tema": "¿Está este mundo destinado a la destrucción?",
+      "orador": "Juan José Cedeño",
+      "congregacion": "El Estanque",
+      "hospitalidad": "Grupo #1",
+      "preside": "Edikson Barrera",
+      "lector": "Enmanuel Sánchez",
+      "limpieza": "Grupo #2"
+    },
+    {
+      "dia": "Domingo 13-12-2026",
+      "tema": "Medite en la palabra de Jehová y su creación",
+      "orador": "David Barrios",
+      "congregacion": "Sarria",
+      "hospitalidad": "Grupo #2",
+      "preside": "Eduardo Rojas",
+      "lector": "Santiago Gómez",
+      "limpieza": "Grupo #3"
+    },
+    {
+      "dia": "Domingo 20-12-2026",
+      "tema": "Las responsabilidades y recompensas que tienen los padres",
+      "orador": "Erickson Infante",
+      "congregacion": "Los Cedros",
+      "hospitalidad": "Grupo #3",
+      "preside": "Orángel Gómez",
+      "lector": "José Useche",
+      "limpieza": "Grupo #1"
+    },
+    {
+      "dia": "Domingo 27-12-2026",
+      "tema": "¿Anda usted por el camino que lleva a la vida eterna?",
+      "orador": "Edyson Flores",
+      "congregacion": "San José de los Altos",
+      "hospitalidad": "Grupo #1",
+      "preside": "Hilario Pacheco",
+      "lector": "José Mata",
+      "limpieza": "Grupo #2"
     }
   ]
 }
