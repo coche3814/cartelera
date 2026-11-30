@@ -39,6 +39,7 @@ nav[hidden]{display:none}
 .fila{padding:.7rem 1rem}
 h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
+.vmc .cuerpo>p{margin:.25rem 0}.vmc .sub{background:var(--azul);color:#fff;text-align:center;padding:.25rem .5rem;border-radius:3px;margin:.75rem 0 .35rem}.vmc ul{list-style:none;margin:0;padding:0}.vmc li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem .1rem;border-bottom:1px solid var(--borde);font-size:.9rem}.vmc li strong{font-weight:600;text-align:right}.vmc-final{margin-top:.8rem!important;padding-top:.6rem;border-top:2px solid var(--dorado)}.vmc li span{flex:1}
 .imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
 .adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
 .sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);font-weight:700;margin:.9rem 0 .35rem}
@@ -128,6 +129,16 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
         +(ints.length?'<p class="cargo gcab">Integrantes ('+ints.length+')</p><ol class="gint">'+ints.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>':'')+'</details>';
     }).join("");
   }
+  var vmcDatos=[{"fecha":"Jueves 03-12-2026","lectura":"Ezequiel 1, 2","presidente":"Hilario Pacheco","cancionInicial":"65","oracionInicial":"Edikson Barrera","tesoros":[["Avancemos al ritmo del carro celestial de Jehová","Gerardo Sánchez"],["Busquemos perlas escondidas","Orangel Gómez"],["Lectura de la Biblia","José Mata"]],"maestros":[["Empecemos conversaciones","Jesús Gil; Gabriel Useche"],["Hagamos discípulos","Emmanuel Sánchez; Benjamin Lanten"],["Discurso","José Useche"]],"vida":[["Informe número 7",""],["Estudio bíblico de la congregación","Eduardo Rojas; Edikson Barrera (lector)"]],"cancionVida":"153","cancionFinal":"133","oracionFinal":"Gerardo Sánchez"},{"fecha":"Jueves 10-12-2026","lectura":"Ezequiel 3, 4","presidente":"Eduardo Rojas","cancionInicial":"71","oracionInicial":"Gabriel Useche","tesoros":[["Tenemos motivos para predicar sin miedo","Hilario Pacheco"],["Busquemos perlas escondidas","Gerardo Sánchez"],["Lectura de la Biblia","Santiago Gómez"]],"maestros":[["Empecemos conversaciones","Leydi Terán; Elayne de Jiménez"],["Empecemos conversaciones","Nancy de Fermín; Ana Tovar"],["Hagamos discípulos","Gardenia de Mata; Clarisa Blanco"]],"vida":[["Necesidades de la congregación",""],["Estudio bíblico de la congregación","Gabriel Useche; José Useche (lector)"]],"cancionVida":"161","cancionFinal":"7","oracionFinal":"Orangel Gómez"},{"fecha":"Jueves 17-12-2026","lectura":"Ezequiel 5, 6","presidente":"Orangel Gómez","cancionInicial":"49","oracionInicial":"Eduardo Rojas","tesoros":[["Los que adoran ídolos le causan mucho dolor a Jehová","Edikson Barrera"],["Busquemos perlas escondidas","Gabriel Useche"],["Lectura de la Biblia","Jesús Gil"]],"maestros":[["Empecemos conversaciones","Génesis de Sánchez; Natacha de Barrera"],["Hagamos revisitas","Karina Mendoza; Aracelis de Sánchez"],["¿Qué dirías?","Hilario Pacheco"]],"vida":[["¿Por qué no participamos en ceremonias nacionalistas?","Eduardo Rojas"],["Estudio bíblico de la congregación","Gerardo Sánchez; José Mata (lector)"]],"cancionVida":"153","cancionFinal":"133","oracionFinal":"Hilario Pacheco"},{"fecha":"Jueves 24-12-2026","lectura":"Ezequiel 7, 8","presidente":"Edikson Barrera","cancionInicial":"128","oracionInicial":"Gerardo Sánchez","tesoros":[["El día de Jehová no llegará tarde","Orangel Gómez"],["Busquemos perlas escondidas","Hilario Pacheco"],["Lectura de la Biblia","Benjamin Lanten"]],"maestros":[["Empecemos conversaciones","Erika de Romero; Lucy León"],["Hagamos revisitas","Asli Machado; Janeth Useche"],["Hagamos discípulos","Mercedes de Useche; Ewuanyeli Rojas"]],"vida":[["Imagina cómo acabará la historia","Gerardo Sánchez"],["Estudio bíblico de la congregación","Eduardo Rojas; Emmanuel Sánchez (lector)"]],"cancionVida":"139","cancionFinal":"154","oracionFinal":"José Useche"},{"fecha":"Jueves 31-12-2026","lectura":"Ezequiel 9, 10","presidente":"Gerardo Sánchez","cancionInicial":"119","oracionInicial":"Orangel Gómez","tesoros":[["Ayudemos a otros a sobrevivir al Armagedón","Gabriel Useche"],["Busquemos perlas escondidas","Eduardo Rojas"],["Lectura de la Biblia","Benjamin Lanten"]],"maestros":[["Empecemos conversaciones","Janethe Cedeño; Saray Echarri"],["Hagamos revisitas","Lucy León; Carmen Rangel"],["Expliquemos nuestras creencias","Yusmeli Rangel; Estephani de Useche"]],"vida":[["Te salvarás a ti mismo y también a los que te escuchan","Edikson Barrera"],["Estudio bíblico de la congregación","Orangel Gómez; Hilario Pacheco (lector)"]],"cancionVida":"60","cancionFinal":"135","oracionFinal":"Eduardo Rojas"}];
+  function vmc(l){
+    function listaItems(xs){return '<ul>'+xs.map(function(x){return '<li><span>'+esc(x[0])+'</span>'+(x[1]?'<strong>'+esc(x[1])+'</strong>':'')+'</li>';}).join('')+'</ul>';}
+    return l.map(function(w){
+      var secciones=[['Tesoros de la Biblia',w.tesoros],['Seamos mejores maestros',w.maestros],['Nuestra vida cristiana',w.vida]];
+      var out='<article class="discurso vmc"><p class="dia">'+esc(w.fecha)+'</p><div class="cuerpo"><p><strong>Presidente:</strong> '+esc(w.presidente)+'</p><p><strong>Lectura de la Biblia:</strong> '+esc(w.lectura)+'</p><p><strong>Canción inicial:</strong> '+esc(w.cancionInicial)+' · <strong>Oración:</strong> '+esc(w.oracionInicial)+'</p>';
+      secciones.forEach(function(sec){out+='<h3 class="sub">'+esc(sec[0])+'</h3>'+listaItems(sec[1]);});
+      return out+'<p class="vmc-final"><strong>Palabras de conclusión (3 min.)</strong><br>Canción '+esc(w.cancionFinal)+' · Oración: '+esc(w.oracionFinal)+'</p></div></article>';
+    }).join('');
+  }
   function territorio(t){
     if(!t)return "";
     var out="";
@@ -146,13 +157,13 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var secs=[
       ["Conferencias y asignaciones por grupos",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
-      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Grupos de Servicio / Salidas al Servicio del Campo",
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
-        +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."]
-,
-      ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."]
+        +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
+      ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
+      ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos),"Sin información por ahora."],
+      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
@@ -168,6 +179,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     }
     document.getElementById("intro").textContent="Toca una sección para ver su contenido.";
     if(d.actualizado)document.getElementById("pie").textContent="Actualizado el "+d.actualizado;
+    var avisoWeb=document.createElement("p");avisoWeb.className="seccion-titulo";avisoWeb.textContent="Esta pagina no sustituye de ninguna forma nuestra web oficial jw.org. Es solo para uso interno.";document.getElementById("pie").appendChild(avisoWeb);
     menu.querySelectorAll(".cab").forEach(function(c){
       c.addEventListener("click",function(){
         var abierto=c.getAttribute("aria-expanded")==="true";
@@ -177,7 +189,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     });
     var hs=location.hash.replace("#","");
     if(hs==="menu")abrir(true);
-    if(/^s[1-5]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+    if(/^s[1-6]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
     document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
