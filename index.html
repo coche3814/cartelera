@@ -72,6 +72,14 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .nom{font-weight:700;color:var(--azul)}
 .integrantes{margin-top:.3rem;font-size:.92rem;white-space:pre-line}
 .vacio{background:#fff;border:1px dashed var(--borde);border-radius:8px;padding:1.2rem 1rem;text-align:center;color:#6b7a8d;font-size:.95rem;margin:.6rem 0}
+.prac-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.prac{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08);font-size:.92rem}
+.prac th{background:var(--azul);color:#fff;padding:.5rem .6rem;text-align:left;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.prac td{padding:.45rem .6rem;border-bottom:1px solid var(--borde);white-space:nowrap}
+.prac tr:last-child td{border-bottom:0}
+.prac td.d{font-weight:700;color:var(--azul)}
+.prac td.f{color:#42536a}
+
 main{max-width:760px;margin:0 auto;padding:1rem}
 #menu:not([hidden]){margin-top:14vh}
 body{background:radial-gradient(circle at 0% 0%,rgba(31,58,95,.07) 0,rgba(31,58,95,0) 38%),radial-gradient(circle at 100% 100%,rgba(31,58,95,.08) 0,rgba(31,58,95,0) 42%),linear-gradient(180deg,#e3ecf7 0%,#f4f8fc 55%,#ffffff 100%) fixed;min-height:100vh}
@@ -173,6 +181,18 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   function hoyVE(){return new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);}
   function vigente(c){if(!c.vence)return true;return c.vence>=hoyVE();}
   function desdeHoy(x,clave){var m=/([0-9]{2})-([0-9]{2})-([0-9]{4})/.exec(x[clave]||"");return m?(m[3]+"-"+m[2]+"-"+m[1])>=hoyVE():true;}
+  var pracDatos=[{"fecha": "Jueves 03-12-2026", "puestos": ["José Mata", "Samuel Lanten", "Luis Lameda", "Enmanuel Sánchez", "Santiago Gómez"]}, {"fecha": "Domingo 06-12-2026", "puestos": ["José Useche", "Orángel Gómez", "Hilario Pacheco", "José Mata", "Gerardo Sánchez"]}, {"fecha": "Jueves 10-12-2026", "puestos": ["Benjamin Lanten", "Enmanuel Sánchez", "José Mata", "Samuel Lanten", "Luis Lameda"]}, {"fecha": "Domingo 13-12-2026", "puestos": ["Gabriel Useche", "José Useche", "Orángel Gómez", "Hilario Pacheco", "Benjamin Lanten"]}, {"fecha": "Jueves 17-12-2026", "puestos": ["Enmanuel Sánchez", "Santiago Gómez", "José Useche", "Benjamin Lanten", "Samuel Lanten"]}, {"fecha": "Domingo 20-12-2026", "puestos": ["Eduardo Rojas", "Gerardo Sánchez", "Gabriel Useche", "Santiago Gómez", "Hilario Pacheco"]}, {"fecha": "Jueves 24-12-2026", "puestos": ["José Mata", "Gabriel Useche", "Santiago Gómez", "Samuel Lanten", "Hilario Pacheco"]}, {"fecha": "Domingo 27-12-2026", "puestos": ["Orángel Gómez", "Eduardo Rojas", "Gerardo Sánchez", "Enmanuel Sánchez", "José Useche"]}, {"fecha": "Jueves 31-12-2026", "puestos": ["Samuel Lanten", "José Mata", "Enmanuel Sánchez", "José Useche", "Santiago Gómez"]}];
+  function practicas(l){
+    if(!l.length)return "";
+    var filas=l.map(function(w){
+      var m=/([0-9]{2})-([0-9]{2})-[0-9]{4}/.exec(w.fecha);
+      var tds='<td class="d">'+esc(w.fecha.split(" ")[0])+'</td><td class="f">'+esc(m?m[1]:"")+'</td>';
+      w.puestos.forEach(function(p){tds+='<td>'+esc(p)+'</td>';});
+      return '<tr>'+tds+'</tr>';
+    }).join('');
+    return '<div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
+  }
+
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var secs=[
       ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
@@ -181,6 +201,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
         +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
       ["Arreglo de Exhibidores",exhibidores(exhDatos),"Sin información por ahora."],
+      ["Asignaciones prácticas en las reuniones",practicas(pracDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
       ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."]
@@ -209,7 +230,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     });
     var hs=location.hash.replace("#","");
     if(hs==="menu")abrir(true);
-    if(/^s[1-7]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+    if(/^s[1-8]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
     document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
