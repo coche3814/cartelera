@@ -43,6 +43,8 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .discurso.vmc{margin:1.8rem 0;border-top:5px solid var(--dorado);box-shadow:0 3px 10px rgba(31,58,95,.18)}
 .vmc li strong.sin{color:var(--pin)}
 .imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
+.btnpdf{display:inline-flex;align-items:center;gap:.35rem;margin-top:.5rem;padding:.25rem .65rem;border:1px solid var(--azul);color:var(--azul);background:#fff;font-size:.8rem;font-weight:600;border-radius:999px;text-decoration:none}
+.btnpdf svg{width:1.25rem;height:1.25rem;flex:none}
 .adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
 .sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);font-weight:700;margin:.9rem 0 .35rem}
 .sub:first-child{margin-top:.2rem}
@@ -105,6 +107,27 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function url(p){return new URL(String(p).replace(/^\/+/,""),location.href).href;}
   function adj(a){if(!a)return "";var u=esc(url(a));if(/\.(jpe?g|png|webp|gif)$/i.test(a))return '<a href="'+u+'" target="_blank" rel="noopener"><img class="imgcarta" src="'+u+'" alt="Documento adjunto"></a>';return '<a class="adjunto" href="'+u+'" target="_blank" rel="noopener">Ver archivo adjunto</a>';}
+  function pdfbtn(a){if(!a||!/\.(jpe?g|png|webp|gif)$/i.test(a))return "";return '<a class="btnpdf" href="#" role="button" data-img="'+esc(url(a))+'" data-nom="'+esc(String(a).split("/").pop().replace(/\.[^.]+$/,""))+'" aria-label="Descargar PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.9 8.7 4.9 4.9 0 0 1 17.5 18.5H7z"/><path d="M12 9.5v7m-2.8-2.8 2.8 2.8 2.8-2.8"/></svg>PDF</a>';}
+
+  function mkpdf(src){return new Promise(function(ok,ko){var im=new Image();im.onload=function(){
+    var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+    var b=atob(c.toDataURL("image/jpeg",0.95).split(",")[1]),n=b.length,j=new Uint8Array(n);for(var i=0;i<n;i++)j[i]=b.charCodeAt(i);
+    var W=612,H=792,m=36,s=Math.min((W-2*m)/c.width,(H-2*m)/c.height),w=c.width*s,h=c.height*s,px=(W-w)/2,py=(H-h)/2;
+    var cs="q "+w.toFixed(2)+" 0 0 "+h.toFixed(2)+" "+px.toFixed(2)+" "+py.toFixed(2)+" cm /Im0 Do Q";
+    var parts=[],off=0,xr=[];function add(t){var u=typeof t==="string"?Uint8Array.from(t,function(ch){return ch.charCodeAt(0);}):t;parts.push(u);off+=u.length;}
+    function obj(id,body){xr[id]=off;add(id+" 0 obj\n"+body+"\nendobj\n");}
+    add("%PDF-1.4\n");
+    obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+    obj(4,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    xr[5]=off;add("5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+n+" >>\nstream\n");add(j);add("\nendstream\nendobj\n");
+    var xo=off;add("xref\n0 6\n0000000000 65535 f \n");for(var k=1;k<=5;k++)add(("0000000000"+xr[k]).slice(-10)+" 00000 n \n");
+    add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+    var t=0;parts.forEach(function(p){t+=p.length;});var o=new Uint8Array(t),q=0;parts.forEach(function(p){o.set(p,q);q+=p.length;});ok(o);
+  };im.onerror=ko;im.src=src;});}
+  window.__mkpdf=mkpdf;
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".btnpdf");if(!a)return;e.preventDefault();
+    mkpdf(a.dataset.img).then(function(o){var u=URL.createObjectURL(new Blob([o],{type:"application/pdf"})),d=document.createElement("a");d.href=u;d.download=(a.dataset.nom||"carta")+".pdf";document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}).catch(function(){window.open(a.dataset.img,"_blank");});});
   function sinTexto(t){return '<p class="vacio">'+t+'</p>';}
   var hamb=document.getElementById("hamb"),menu=document.getElementById("menu");
   function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);var i=document.getElementById("intro");if(i)i.textContent=o?"Toca una sección para ver su contenido.":"Toca el menú \u2630 para ver las secciones.";}
@@ -114,9 +137,9 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       return '<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
     }).join("");
   }
-  function cartas(l){
+  function cartas(l,pdf){
     return l.map(function(c){
-      return '<article class="carta"><h2 class="t">'+esc(c.titulo)+'</h2>'+(c.fecha?'<p class="fecha">'+esc(c.fecha)+'</p>':'')+(c.texto?'<p>'+esc(c.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(c.archivo)+'</article>';
+      return '<article class="carta"><h2 class="t">'+esc(c.titulo)+'</h2>'+(c.fecha?'<p class="fecha">'+esc(c.fecha)+'</p>':'')+(c.texto?'<p>'+esc(c.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(c.archivo)+(pdf?pdfbtn(c.archivo):'')+'</article>';
     }).join("");
   }
   function organigrama(l){
@@ -204,7 +227,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Asignaciones prácticas en las reuniones",practicas(pracDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
-      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."]
+      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente),true),"Sin cartas ni anuncios por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
