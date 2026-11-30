@@ -156,13 +156,13 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   function vigente(c){if(!c.vence)return true;var hoy=new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);return c.vence>=hoy;}
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var secs=[
-      ["Conferencias y asignaciones por grupos",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
-      ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
+      ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos),"Sin información por ahora."],
+      ["Arreglo de Conferencias",discursos(lista(d,"semanas")),"Sin conferencias por ahora."],
       ["Grupos de Servicio / Salidas al Servicio del Campo",
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
         +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
+      ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
-      ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos),"Sin información por ahora."],
       ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."]
     ];
     var h="";
