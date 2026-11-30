@@ -41,6 +41,7 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
 .vmc .cuerpo>p{margin:.25rem 0}.vmc .sub{background:var(--azul);color:#fff;text-align:center;padding:.25rem .5rem;border-radius:3px;margin:.75rem 0 .35rem}.vmc ul{list-style:none;margin:0;padding:0}.vmc li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem .1rem;border-bottom:1px solid var(--borde);font-size:.9rem}.vmc li strong{font-weight:600;text-align:right}.vmc-final{margin-top:.8rem!important;padding-top:.6rem;border-top:2px solid var(--dorado)}.vmc li span{flex:1}
 .discurso.vmc{margin:1.8rem 0;border-top:5px solid var(--dorado);box-shadow:0 3px 10px rgba(31,58,95,.18)}
+.vmc li strong.sin{color:var(--pin)}
 .imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
 .adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
 .sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);font-weight:700;margin:.9rem 0 .35rem}
@@ -140,6 +141,21 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       return out+'<p class="vmc-final"><strong>Palabras de conclusión (3 min.)</strong><br>Canción '+esc(w.cancionFinal)+' · Oración: '+esc(w.oracionFinal)+'</p></div></article>';
     }).join('');
   }
+  var exhDatos=[
+    {"lugar":"Exhibidor del Museo","dia":"Lunes","turnos":[["8:00 a. m. – 10:00 a. m.","Yenifer de Rojas; Mercedes de Useche"],["10:00 a. m. – 12:00 m.","Hilario Pacheco; Irene de Pacheco"],["12:00 m. – 2:00 p. m.","Sin asignar"],["2:00 p. m. – 4:00 p. m.","Beatriz de las Salas; María de Duarte"],["4:00 p. m. – 6:00 p. m.","Sin asignar"]]},
+    {"lugar":"Exhibidor del Museo","dia":"Viernes","turnos":[["8:00 a. m. – 10:00 a. m.","Yusmeli Rangel; Lucy León"],["10:00 a. m. – 12:00 m.","Mercedes Useche; Silvia González"],["12:00 m. – 2:00 p. m.","Flor Cedeño; Josefa Bravo"],["2:00 p. m. – 4:00 p. m.","Asli Machado; Maryuri de Machado"],["4:00 p. m. – 6:00 p. m.","Carmen Rangel; Mirian Argueta"]]},
+    {"lugar":"Exhibidor frente al Unicasa","dia":"Lunes","turnos":[["8:00 a. m. – 10:00 a. m.","Ana Tovar; Nancy de Fermín"],["10:00 a. m. – 12:00 m.","Dalia Blanco; Maribel de Nuñez"],["12:00 m. – 2:00 p. m.","Flor de Cedeño; Josefa Bravo"],["2:00 p. m. – 4:00 p. m.","Elaine Giménez; Ledys Terán"],["4:00 p. m. – 6:00 p. m.","Karina Mendoza; Aracelis de Sánchez"]]},
+    {"lugar":"Exhibidor frente al Unicasa","dia":"Miércoles","turnos":[["8:00 a. m. – 10:00 a. m.","Ana Tovar; Nancy de Fermín"],["10:00 a. m. – 12:00 m.","Dalia Blanco; Maribel de Núñez"],["12:00 m. – 2:00 p. m.","Gardenia de Mata; Clarisa Blanco"],["2:00 p. m. – 4:00 p. m.","Asli Machado; Maryuri de Machado"],["4:00 p. m. – 6:00 p. m.","Elaine Giménez; Ledys Terán"]]}
+  ];
+  function exhibidores(l){
+    return l.map(function(e){
+      var filas=e.turnos.map(function(t){
+        var sin=t[1]==="Sin asignar";
+        return '<li><span>'+esc(t[0])+'</span><strong'+(sin?' class="sin"':'')+'>'+esc(t[1])+'</strong></li>';
+      }).join('');
+      return '<article class="discurso vmc"><p class="dia">'+esc(e.lugar)+' · '+esc(e.dia)+'</p><div class="cuerpo"><ul>'+filas+'</ul></div></article>';
+    }).join('');
+  }
   function territorio(t){
     if(!t)return "";
     var out="";
@@ -162,6 +178,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Grupos de Servicio / Salidas al Servicio del Campo",
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
         +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas")):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
+      ["Arreglo de Exhibidores",exhibidores(exhDatos),"Sin información por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
       ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente)),"Sin cartas ni anuncios por ahora."]
@@ -190,7 +207,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     });
     var hs=location.hash.replace("#","");
     if(hs==="menu")abrir(true);
-    if(/^s[1-6]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+    if(/^s[1-7]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
     document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
