@@ -135,7 +135,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     return l.map(function(w){
       var secciones=[['Tesoros de la Biblia',w.tesoros],['Seamos mejores maestros',w.maestros],['Nuestra vida cristiana',w.vida]];
       var out='<article class="discurso vmc"><p class="dia">'+esc(w.fecha)+'</p><div class="cuerpo"><p><strong>Presidente:</strong> '+esc(w.presidente)+'</p><p><strong>Lectura de la Biblia:</strong> '+esc(w.lectura)+'</p><p><strong>Canción inicial:</strong> '+esc(w.cancionInicial)+' · <strong>Oración:</strong> '+esc(w.oracionInicial)+'</p>';
-      secciones.forEach(function(sec){out+='<h3 class="sub">'+esc(sec[0])+'</h3>'+listaItems(sec[1]);});
+      secciones.forEach(function(sec){out+='<h3 class="sub">'+esc(sec[0])+'</h3>'+(sec[0]==='Nuestra vida cristiana'?'<p><strong>Canción:</strong> '+esc(w.cancionVida)+'</p>':'')+listaItems(sec[1]);});
       return out+'<p class="vmc-final"><strong>Palabras de conclusión (3 min.)</strong><br>Canción '+esc(w.cancionFinal)+' · Oración: '+esc(w.oracionFinal)+'</p></div></article>';
     }).join('');
   }
