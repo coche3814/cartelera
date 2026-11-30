@@ -190,7 +190,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       w.puestos.forEach(function(p){tds+='<td>'+esc(p)+'</td>';});
       return '<tr>'+tds+'</tr>';
     }).join('');
-    return '<div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
+    return '<h3 class="sub">Diciembre 2026</h3><div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
   }
 
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
