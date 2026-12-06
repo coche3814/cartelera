@@ -260,5 +260,41 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   });
 })();
 </script>
+<style>
+#ev-modal{position:fixed;inset:0;background:rgba(31,58,95,.6);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:50}
+#ev-modal[hidden]{display:none}
+#ev-modal .caja{background:#fff;border:1px solid var(--borde);border-top:5px solid var(--dorado);border-radius:12px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#ev-modal h2{background:var(--azul);color:#fff;font-size:1.6rem;padding:.9rem 1.1rem}
+#ev-modal .lista{padding:.6rem 1.1rem}
+#ev-modal .ev{padding:.9rem 0;border-bottom:1px solid var(--borde)}
+#ev-modal .ev:last-child{border-bottom:0}
+#ev-modal .ev[hidden]{display:none}
+#ev-modal .cuando{font-size:1.1rem;color:#42536a;font-weight:600}
+#ev-modal .que{font-size:1.4rem;color:var(--azul);font-weight:700;line-height:1.3;margin-top:.15rem}
+#ev-modal button{display:block;width:calc(100% - 2.2rem);margin:.4rem 1.1rem 1.1rem;padding:1rem;font:inherit;font-size:1.4rem;font-weight:700;background:var(--azul);color:#fff;border:0;border-radius:10px;cursor:pointer}
+</style>
+<div id="ev-modal" role="dialog" aria-modal="true" aria-labelledby="ev-tit">
+ <div class="caja">
+  <h2 id="ev-tit">Próximos eventos</h2>
+  <div class="lista">
+   <div class="ev" data-fin="2027-02-28"><div class="cuando">23 al 28 de febrero de 2027</div><div class="que">Visita a la congregación del superintendente de circuito</div></div>
+   <div class="ev" data-fin="2027-03-22"><div class="cuando">Lunes 22 de marzo de 2027</div><div class="que">Conmemoración</div></div>
+   <div class="ev" data-fin="2027-05-23"><div class="cuando">21 al 23 de mayo de 2027</div><div class="que">Asamblea regional</div></div>
+  </div>
+  <button type="button" id="ev-cerrar">Cerrar</button>
+ </div>
+</div>
+<script>
+(function(){var m=document.getElementById("ev-modal");if(!m)return;
+var hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"});var n=0;
+m.querySelectorAll(".ev").forEach(function(e){if(e.getAttribute("data-fin")<hoy)e.hidden=true;else n++;});
+if(!n){m.hidden=true;return;}
+function c(){m.hidden=true;document.body.style.overflow="";}
+document.getElementById("ev-cerrar").onclick=c;
+m.addEventListener("click",function(e){if(e.target===m)c();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")c();});
+document.body.style.overflow="hidden";})();
+</script>
+
 </body>
 </html>
