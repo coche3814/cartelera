@@ -1,5 +1,5 @@
 {
-  "actualizado": "29 de noviembre de 2026",
+  "actualizado": "5 de diciembre de 2026",
   "cartas": [
     {
       "titulo": "Aviso de la visita del superintendente de circuito",
@@ -158,7 +158,13 @@
   "salidas": [
     {
       "titulo": "Servicio del campo del 30/11/26 al 06/12/26",
-      "archivo": "/media/3-salidas-servicio-campo-30nov-06dic.jpg"
+      "archivo": "/media/3-salidas-servicio-campo-30nov-06dic.jpg",
+      "vence": "2026-12-06"
+    },
+    {
+      "titulo": "Servicio del campo del 07/12/26 al 13/12/26",
+      "vence": "2026-12-13",
+      "archivo": "/media/2-salidas-servicio-campo-07-13dic.jpg"
     }
   ],
   "territorio": {
