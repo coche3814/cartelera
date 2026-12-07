@@ -83,6 +83,13 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .prac td.d{font-weight:700;color:var(--azul)}
 .prac td.f{color:#42536a}
 
+.ayu{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08);font-size:.92rem;text-align:center}
+.ayu th{background:var(--azul);color:#fff;padding:.55rem .5rem;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.ayu td{padding:.6rem .4rem;border-bottom:1px solid var(--borde);border-right:1px solid var(--borde);font-weight:700;font-size:.85rem;white-space:nowrap}
+.ayu td:last-child{border-right:0}
+.ayu tr:last-child td{border-bottom:0}
+.ayu td.r{background:var(--azul-claro);color:var(--azul);text-transform:uppercase;font-size:.8rem}
+.ayu td.tiuna{background:#d6ecd0;color:#24303f}.ayu td.coche{background:#fce0c8;color:#24303f}.ayu td.mayas{background:#cde0f5;color:#24303f}
 main{max-width:760px;margin:0 auto;padding:1rem}
 #menu:not([hidden]){margin-top:14vh}
 body{background:radial-gradient(circle at 0% 0%,rgba(31,58,95,.07) 0,rgba(31,58,95,0) 38%),radial-gradient(circle at 100% 100%,rgba(31,58,95,.08) 0,rgba(31,58,95,0) 42%),linear-gradient(180deg,#e3ecf7 0%,#f4f8fc 55%,#ffffff 100%) fixed;min-height:100vh}
@@ -201,6 +208,11 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     if(t.archivo)out+='<h3 class="sub">Mapa del territorio</h3><article class="carta">'+adj(t.archivo)+'</article>';
     return out;
   }
+  function ayuda(){
+    var dias=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],c=["Tiuna","Coche","Las Mayas","Tiuna","Coche","Tiuna"],k={"Tiuna":"tiuna","Coche":"coche","Las Mayas":"mayas"};
+    var filas=["Desayuno","Almuerzo","Cena","Mañana","Tarde","Noche"].map(function(r){return '<tr><td class="r">'+r+'</td>'+c.map(function(x){return '<td class="'+k[x]+'">'+x+'</td>';}).join('')+'</tr>';}).join('');
+    return '<div class="prac-wrap"><table class="ayu"><thead><tr><th>Comida y cuidado</th>'+dias.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+filas+'</tbody></table></div>';
+  }
   function lista(d,k){return (d[k]&&d[k].length)?d[k]:[];}
   function hoyVE(){return new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);}
   function vigente(c){if(!c.vence)return true;return c.vence>=hoyVE();}
@@ -228,7 +240,8 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Asignaciones prácticas en las reuniones",practicas(pracDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
-      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente),true),"Sin cartas ni anuncios por ahora."]
+      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente),true),"Sin cartas ni anuncios por ahora."],
+      ["Ayuda a Deyanira Vera",ayuda(),"Sin información por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
@@ -254,7 +267,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     });
     var hs=location.hash.replace("#","");
     if(hs==="menu")abrir(true);
-    if(/^s[1-8]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+    if(/^s[1-9]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
   }).catch(function(){
     document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
   });
