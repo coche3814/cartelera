@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script data-goatcounter="https://coche3814.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Cartelera virtual — Congregación Coche #3814</title>
+<style>
+:root{--azul:#1f3a5f;--azul-claro:#eef3f9;--texto:#24303f;--borde:#d8e0ea;--dorado:#f7dc6f;--pin:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--azul-claro);color:var(--texto);line-height:1.6}
+header{background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;position:sticky;top:0;z-index:5}
+header h1{font-size:1.8rem;font-weight:700}
+header p{font-size:1.05rem;opacity:.9}
+#hamb{background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+#hamb span,#hamb span:before,#hamb span:after{display:block;width:26px;height:3px;background:#fff;border-radius:2px;position:relative;margin:auto}
+#hamb span:before,#hamb span:after{content:"";position:absolute;left:0}
+#hamb span:before{top:-8px}
+#hamb span:after{top:8px}
+nav{background:#fff;border-bottom:1px solid var(--borde);box-shadow:0 6px 14px rgba(31,58,95,.12);max-width:760px;margin:0 auto}
+nav[hidden]{display:none}
+.item{border-top:1px dotted #b9c4d2}
+.item:first-child{border-top:0}
+.cab{width:100%;display:flex;align-items:center;gap:.8rem;background:#fff;border:0;text-align:left;padding:1rem;font:inherit;color:var(--azul);font-weight:700;font-size:1.02rem;cursor:pointer}
+.num{flex:0 0 1.9rem;height:1.9rem;border-radius:50%;background:var(--azul-claro);display:grid;place-items:center;font-size:.9rem}
+.tit{flex:1}
+.chev{width:12px;height:12px;border-right:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(45deg);transition:transform .2s;margin-right:.3rem}
+.cab[aria-expanded=true] .chev{transform:rotate(-135deg)}
+.cab[aria-expanded=true]{background:var(--azul-claro)}
+.panel{background:var(--azul-claro);padding:.6rem .9rem 1rem}
+.panel[hidden]{display:none}
+.discurso,.aviso,.carta,.fila{background:#fff;border:1px solid var(--borde);border-radius:8px;margin:.6rem 0;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.dia{background:var(--azul);color:#fff;font-weight:700;padding:.5rem 1rem}
+.cuerpo{padding:.8rem 1rem .9rem}
+.tema{font-size:1.05rem;color:var(--azul);font-weight:700;margin-bottom:.3rem}
+.orador{margin-bottom:.6rem;font-size:.95rem}
+.asignaciones{border-top:3px solid var(--dorado);padding-top:.55rem;font-size:.9rem;color:#42536a}
+.aviso{border-left:5px solid var(--pin);padding:.9rem 1rem}
+.carta{padding:.9rem 1rem}
+.fila{padding:.7rem 1rem}
+h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
+.fecha{font-size:.82rem;color:#6b7a8d;margin-bottom:.4rem}
+.vmc .cuerpo>p{margin:.25rem 0}.vmc .sub{background:var(--azul);color:#fff;text-align:center;padding:.25rem .5rem;border-radius:3px;margin:.75rem 0 .35rem}.vmc ul{list-style:none;margin:0;padding:0}.vmc li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem .1rem;border-bottom:1px solid var(--borde);font-size:.9rem}.vmc li strong{font-weight:600;text-align:right}.vmc-final{margin-top:.8rem!important;padding-top:.6rem;border-top:2px solid var(--dorado)}.vmc li span{flex:1}
+.discurso.vmc{margin:1.8rem 0;border-top:5px solid var(--dorado);box-shadow:0 3px 10px rgba(31,58,95,.18)}
+.vmc li strong.sin{color:var(--pin)}
+.imgcarta{display:block;width:100%;height:auto;margin-top:.6rem;border:1px solid var(--borde)}
+.btnpdf{display:inline-flex;align-items:center;gap:.35rem;margin-top:.5rem;padding:.25rem .65rem;border:1px solid var(--azul);color:var(--azul);background:#fff;font-size:.8rem;font-weight:600;border-radius:999px;text-decoration:none}
+.btnpdf svg{width:1.25rem;height:1.25rem;flex:none}
+.adjunto{display:inline-block;margin-top:.5rem;color:var(--azul);font-weight:700}
+.sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);font-weight:700;margin:.9rem 0 .35rem}
+.sub:first-child{margin-top:.2rem}
+.cuadro{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.celda{padding:.5rem .65rem;border-bottom:1px solid var(--borde);border-right:1px solid var(--borde);min-width:0}
+.celda:nth-child(2n){border-right:0}
+.celda:nth-last-child(-n+2):nth-child(odd),.celda:last-child{border-bottom:0}
+.grupo{background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;margin:.6rem 0;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.grupo summary{list-style:none;cursor:pointer;padding:.65rem .9rem;display:flex;flex-direction:column;gap:.1rem}
+.grupo summary::-webkit-details-marker{display:none}
+.grupo summary{position:relative;padding-right:2.4rem}
+.grupo summary::after{content:"";position:absolute;right:1rem;top:50%;width:10px;height:10px;margin-top:-8px;border-right:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(45deg);transition:transform .2s}
+.grupo[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+.gnom{font-weight:700;color:var(--azul);font-size:1rem}
+.gsup{font-size:.85rem;color:#6b7a8d}
+.grupo[open] summary{background:var(--azul-claro)}
+.gdatos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;padding:.6rem .9rem .2rem}
+.gdatos .cargo{font-size:.75rem}.gdatos .nom{font-size:.9rem}
+.gsal{padding:0 .9rem .6rem}
+.gterr{grid-column:1/-1}
+.gcab{padding:.4rem .9rem 0;font-size:.75rem}
+.gint{list-style:none;columns:2;column-gap:.8rem;padding:.2rem .9rem .8rem;margin:0;counter-reset:n}
+.gint li{font-size:.86rem;padding:.2rem 0;border-bottom:1px solid var(--borde);break-inside:avoid;line-height:1.25}
+.celda .cargo{font-size:.75rem;line-height:1.2}
+.celda .nom{font-size:.9rem;line-height:1.3;margin-top:.1rem}
+.cargo{font-size:.85rem;color:#6b7a8d}
+.nom{font-weight:700;color:var(--azul)}
+.integrantes{margin-top:.3rem;font-size:.92rem;white-space:pre-line}
+.vacio{background:#fff;border:1px dashed var(--borde);border-radius:8px;padding:1.2rem 1rem;text-align:center;color:#6b7a8d;font-size:.95rem;margin:.6rem 0}
+.prac-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.prac{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08);font-size:.92rem}
+.prac th{background:var(--azul);color:#fff;padding:.5rem .6rem;text-align:left;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.prac td{padding:.45rem .6rem;border-bottom:1px solid var(--borde);white-space:nowrap}
+.prac tr:last-child td{border-bottom:0}
+.prac td.d{font-weight:700;color:var(--azul)}
+.prac td.f{color:#42536a}
+
+.ayu{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(31,58,95,.08);font-size:.92rem;text-align:center}
+.ayu th{background:var(--azul);color:#fff;padding:.55rem .5rem;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.ayu td{padding:.6rem .4rem;border-bottom:1px solid var(--borde);border-right:1px solid var(--borde);font-weight:700;font-size:.85rem;white-space:nowrap}
+.ayu td:last-child{border-right:0}
+.ayu tr:last-child td{border-bottom:0}
+.ayu td.r{background:var(--azul-claro);color:var(--azul);text-transform:uppercase;font-size:.8rem}
+.ayu td.tiuna{background:#d6ecd0;color:#24303f}.ayu td.coche{background:#fce0c8;color:#24303f}.ayu td.mayas{background:#cde0f5;color:#24303f}
+main{max-width:760px;margin:0 auto;padding:1rem}
+#menu:not([hidden]){margin-top:14vh}
+body{background:radial-gradient(circle at 0% 0%,rgba(31,58,95,.07) 0,rgba(31,58,95,0) 38%),radial-gradient(circle at 100% 100%,rgba(31,58,95,.08) 0,rgba(31,58,95,0) 42%),linear-gradient(180deg,#e3ecf7 0%,#f4f8fc 55%,#ffffff 100%) fixed;min-height:100vh}
+
+.intro{text-align:center;color:#42536a;padding:1.4rem 1rem}
+.seccion-titulo{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--azul);font-weight:700;margin:.4rem 0}
+footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Cartelera virtual</h1><p>Congregación Coche #3814</p></div>
+  <button id="hamb" aria-label="Abrir menú" aria-expanded="true" aria-controls="menu"><span></span></button>
+</header>
+<nav id="menu"></nav>
+<main>
+  <div id="avisos"></div>
+  <p class="intro" id="intro">Cargando…</p>
+</main>
+<footer id="pie"></footer>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function url(p){return new URL(String(p).replace(/^\/+/,""),location.href).href;}
+  function adj(a){if(!a)return "";var u=esc(url(a));if(/\.(jpe?g|png|webp|gif)$/i.test(a))return '<a href="'+u+'" target="_blank" rel="noopener"><img class="imgcarta" src="'+u+'" alt="Documento adjunto"></a>';return '<a class="adjunto" href="'+u+'" target="_blank" rel="noopener">Ver archivo adjunto</a>';}
+  function pdfbtn(a){if(!a||!/\.(jpe?g|png|webp|gif)$/i.test(a))return "";return '<a class="btnpdf" href="#" role="button" data-img="'+esc(url(a))+'" data-nom="'+esc(String(a).split("/").pop().replace(/\.[^.]+$/,""))+'" aria-label="Descargar PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.9 8.7 4.9 4.9 0 0 1 17.5 18.5H7z"/><path d="M12 9.5v7m-2.8-2.8 2.8 2.8 2.8-2.8"/></svg>PDF</a>';}
+
+  function mkpdf(src){return new Promise(function(ok,ko){var im=new Image();im.onload=function(){
+    var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+    var b=atob(c.toDataURL("image/jpeg",0.95).split(",")[1]),n=b.length,j=new Uint8Array(n);for(var i=0;i<n;i++)j[i]=b.charCodeAt(i);
+    var W=612,H=792,m=36,s=Math.min((W-2*m)/c.width,(H-2*m)/c.height),w=c.width*s,h=c.height*s,px=(W-w)/2,py=(H-h)/2;
+    var cs="q "+w.toFixed(2)+" 0 0 "+h.toFixed(2)+" "+px.toFixed(2)+" "+py.toFixed(2)+" cm /Im0 Do Q";
+    var parts=[],off=0,xr=[];function add(t){var u=typeof t==="string"?Uint8Array.from(t,function(ch){return ch.charCodeAt(0);}):t;parts.push(u);off+=u.length;}
+    function obj(id,body){xr[id]=off;add(id+" 0 obj\n"+body+"\nendobj\n");}
+    add("%PDF-1.4\n");
+    obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+    obj(4,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    xr[5]=off;add("5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+n+" >>\nstream\n");add(j);add("\nendstream\nendobj\n");
+    var xo=off;add("xref\n0 6\n0000000000 65535 f \n");for(var k=1;k<=5;k++)add(("0000000000"+xr[k]).slice(-10)+" 00000 n \n");
+    add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+    var t=0;parts.forEach(function(p){t+=p.length;});var o=new Uint8Array(t),q=0;parts.forEach(function(p){o.set(p,q);q+=p.length;});ok(o);
+  };im.onerror=ko;im.src=src;});}
+  window.__mkpdf=mkpdf;
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".btnpdf");if(!a)return;e.preventDefault();
+    mkpdf(a.dataset.img).then(function(o){var u=URL.createObjectURL(new Blob([o],{type:"application/pdf"})),d=document.createElement("a");d.href=u;d.download=(a.dataset.nom||"carta")+".pdf";document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}).catch(function(){window.open(a.dataset.img,"_blank");});});
+  function sinTexto(t){return '<p class="vacio">'+t+'</p>';}
+  var hamb=document.getElementById("hamb"),menu=document.getElementById("menu");
+  function abrir(o){menu.hidden=!o;hamb.setAttribute("aria-expanded",o);var i=document.getElementById("intro");if(i)i.textContent=o?"Toca una sección para ver su contenido.":"Toca el menú \u2630 para ver las secciones.";}
+  hamb.addEventListener("click",function(){abrir(menu.hidden);});
+  function discursos(l){
+    return l.map(function(s){
+      return '<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
+    }).join("");
+  }
+  function cartas(l,pdf){
+    return l.map(function(c){
+      return '<article class="carta"><h2 class="t">'+esc(c.titulo)+'</h2>'+(c.fecha?'<p class="fecha">'+esc(c.fecha)+'</p>':'')+(c.texto?'<p>'+esc(c.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(c.archivo)+(pdf?pdfbtn(c.archivo):'')+'</article>';
+    }).join("");
+  }
+  function organigrama(l){
+    var ult=null,out="",abierto=false;
+    l.forEach(function(o){
+      if(o.seccion!==ult||!abierto){
+        if(abierto)out+='</div>';
+        if(o.seccion)out+='<h3 class="sub">'+esc(o.seccion)+'</h3>';
+        out+='<div class="cuadro">';abierto=true;ult=o.seccion;
+      }
+      out+='<div class="celda"><p class="cargo">'+esc(o.cargo)+'</p><p class="nom">'+esc(o.nombre).replace(/\n/g,"<br>")+'</p></div>';
+    });
+    return out+(abierto?'</div>':'');
+  }
+  function grupos(l){
+    return l.map(function(g){
+      var ints=(g.integrantes||"").split("\n").filter(function(x){return x.trim();});
+      return '<details class="grupo"><summary><span class="gnom">'+esc(g.nombre)+'</span><span class="gsup">'+esc(g.encargado)+(g.auxiliar?' · '+esc(g.auxiliar):'')+'</span></summary>'
+        +'<div class="gdatos"><div><p class="cargo">Superintendente</p><p class="nom">'+esc(g.encargado)+'</p></div>'+(g.auxiliar?'<div><p class="cargo">Auxiliar</p><p class="nom">'+esc(g.auxiliar)+'</p></div>':'')+(g.territorio?'<div class="gterr"><p class="cargo">Territorio</p><p class="nom">'+esc(g.territorio).replace(/\n/g,"<br>")+'</p></div>':'')+'</div>'
+        +(ints.length?'<p class="cargo gcab">Integrantes ('+ints.length+')</p><ol class="gint">'+ints.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>':'')+'</details>';
+    }).join("");
+  }
+  var vmcDatos=[{"fecha":"Jueves 03-12-2026","lectura":"Ezequiel 1, 2","presidente":"Hilario Pacheco","cancionInicial":"65","oracionInicial":"Edikson Barrera","tesoros":[["Avancemos al ritmo del carro celestial de Jehová","Gerardo Sánchez"],["Busquemos perlas escondidas","Orangel Gómez"],["Lectura de la Biblia","José Mata"]],"maestros":[["Empecemos conversaciones","Jesús Gil; Gabriel Useche"],["Hagamos discípulos","Emmanuel Sánchez; Benjamin Lanten"],["Discurso","José Useche"]],"vida":[["Informe número 7",""],["Estudio bíblico de la congregación","Eduardo Rojas; Edikson Barrera (lector)"]],"cancionVida":"153","cancionFinal":"133","oracionFinal":"Gerardo Sánchez"},{"fecha":"Jueves 10-12-2026","lectura":"Ezequiel 3, 4","presidente":"Eduardo Rojas","cancionInicial":"71","oracionInicial":"Gabriel Useche","tesoros":[["Tenemos motivos para predicar sin miedo","Hilario Pacheco"],["Busquemos perlas escondidas","Gerardo Sánchez"],["Lectura de la Biblia","Santiago Gómez"]],"maestros":[["Empecemos conversaciones","Leydi Terán; Elayne de Jiménez"],["Empecemos conversaciones","Nancy de Fermín; Ana Tovar"],["Hagamos discípulos","Gardenia de Mata; Clarisa Blanco"]],"vida":[["Necesidades de la congregación",""],["Estudio bíblico de la congregación","Gabriel Useche; José Useche (lector)"]],"cancionVida":"161","cancionFinal":"7","oracionFinal":"Orangel Gómez"},{"fecha":"Jueves 17-12-2026","lectura":"Ezequiel 5, 6","presidente":"Orangel Gómez","cancionInicial":"49","oracionInicial":"Eduardo Rojas","tesoros":[["Los que adoran ídolos le causan mucho dolor a Jehová","Edikson Barrera"],["Busquemos perlas escondidas","Gabriel Useche"],["Lectura de la Biblia","Jesús Gil"]],"maestros":[["Empecemos conversaciones","Génesis de Sánchez; Natacha de Barrera"],["Hagamos revisitas","Karina Mendoza; Aracelis de Sánchez"],["¿Qué dirías?","Hilario Pacheco"]],"vida":[["¿Por qué no participamos en ceremonias nacionalistas?","Eduardo Rojas"],["Estudio bíblico de la congregación","Gerardo Sánchez; José Mata (lector)"]],"cancionVida":"153","cancionFinal":"133","oracionFinal":"Hilario Pacheco"},{"fecha":"Jueves 24-12-2026","lectura":"Ezequiel 7, 8","presidente":"Edikson Barrera","cancionInicial":"128","oracionInicial":"Gerardo Sánchez","tesoros":[["El día de Jehová no llegará tarde","Orangel Gómez"],["Busquemos perlas escondidas","Hilario Pacheco"],["Lectura de la Biblia","Benjamin Lanten"]],"maestros":[["Empecemos conversaciones","Erika de Romero; Lucy León"],["Hagamos revisitas","Asli Machado; Janeth Useche"],["Hagamos discípulos","Mercedes de Useche; Ewuanyeli Rojas"]],"vida":[["Imagina cómo acabará la historia","Gerardo Sánchez"],["Estudio bíblico de la congregación","Eduardo Rojas; Emmanuel Sánchez (lector)"]],"cancionVida":"139","cancionFinal":"154","oracionFinal":"José Useche"},{"fecha":"Jueves 31-12-2026","lectura":"Ezequiel 9, 10","presidente":"Gerardo Sánchez","cancionInicial":"119","oracionInicial":"Orangel Gómez","tesoros":[["Ayudemos a otros a sobrevivir al Armagedón","Gabriel Useche"],["Busquemos perlas escondidas","Eduardo Rojas"],["Lectura de la Biblia","Benjamin Lanten"]],"maestros":[["Empecemos conversaciones","Janethe Cedeño; Saray Echarri"],["Hagamos revisitas","Lucy León; Carmen Rangel"],["Expliquemos nuestras creencias","Yusmeli Rangel; Estephani de Useche"]],"vida":[["Te salvarás a ti mismo y también a los que te escuchan","Edikson Barrera"],["Estudio bíblico de la congregación","Orangel Gómez; Hilario Pacheco (lector)"]],"cancionVida":"60","cancionFinal":"135","oracionFinal":"Eduardo Rojas"}];
+  function vmc(l){
+    function listaItems(xs){return '<ul>'+xs.map(function(x){return '<li><span>'+esc(x[0])+'</span>'+(x[1]?'<strong>'+esc(x[1])+'</strong>':'')+'</li>';}).join('')+'</ul>';}
+    return l.map(function(w){
+      var secciones=[['Tesoros de la Biblia',w.tesoros],['Seamos mejores maestros',w.maestros],['Nuestra vida cristiana',w.vida]];
+      var out='<article class="discurso vmc"><p class="dia">'+esc(w.fecha)+'</p><div class="cuerpo"><p><strong>Presidente:</strong> '+esc(w.presidente)+'</p><p><strong>Lectura de la Biblia:</strong> '+esc(w.lectura)+'</p><p><strong>Canción inicial:</strong> '+esc(w.cancionInicial)+' · <strong>Oración:</strong> '+esc(w.oracionInicial)+'</p>';
+      secciones.forEach(function(sec){out+='<h3 class="sub">'+esc(sec[0])+'</h3>'+(sec[0]==='Nuestra vida cristiana'?'<p><strong>Canción:</strong> '+esc(w.cancionVida)+'</p>':'')+listaItems(sec[1]);});
+      return out+'<p class="vmc-final"><strong>Palabras de conclusión (3 min.)</strong><br>Canción '+esc(w.cancionFinal)+' · Oración: '+esc(w.oracionFinal)+'</p></div></article>';
+    }).join('');
+  }
+  var exhDatos=[
+    {"lugar":"Exhibidor del Museo","dia":"Lunes","turnos":[["8:00 a. m. – 10:00 a. m.","Yenifer de Rojas; Mercedes de Useche"],["10:00 a. m. – 12:00 m.","Hilario Pacheco; Irene de Pacheco"],["12:00 m. – 2:00 p. m.","Sin asignar"],["2:00 p. m. – 4:00 p. m.","Beatriz de las Salas; María de Duarte"],["4:00 p. m. – 6:00 p. m.","Sin asignar"]]},
+    {"lugar":"Exhibidor del Museo","dia":"Viernes","turnos":[["8:00 a. m. – 10:00 a. m.","Yusmeli Rangel; Lucy León"],["10:00 a. m. – 12:00 m.","Mercedes Useche; Silvia González"],["12:00 m. – 2:00 p. m.","Flor Cedeño; Josefa Bravo"],["2:00 p. m. – 4:00 p. m.","Asli Machado; Maryuri de Machado"],["4:00 p. m. – 6:00 p. m.","Carmen Rangel; Mirian Argueta"]]},
+    {"lugar":"Exhibidor frente al Unicasa","dia":"Lunes","turnos":[["8:00 a. m. – 10:00 a. m.","Ana Tovar; Nancy de Fermín"],["10:00 a. m. – 12:00 m.","Dalia Blanco; Maribel de Nuñez"],["12:00 m. – 2:00 p. m.","Flor de Cedeño; Josefa Bravo"],["2:00 p. m. – 4:00 p. m.","Elaine Giménez; Ledys Terán"],["4:00 p. m. – 6:00 p. m.","Karina Mendoza; Aracelis de Sánchez"]]},
+    {"lugar":"Exhibidor frente al Unicasa","dia":"Miércoles","turnos":[["8:00 a. m. – 10:00 a. m.","Ana Tovar; Nancy de Fermín"],["10:00 a. m. – 12:00 m.","Dalia Blanco; Maribel de Núñez"],["12:00 m. – 2:00 p. m.","Gardenia de Mata; Clarisa Blanco"],["2:00 p. m. – 4:00 p. m.","Asli Machado; Maryuri de Machado"],["4:00 p. m. – 6:00 p. m.","Elaine Giménez; Ledys Terán"]]}
+  ];
+  function exhibidores(l){
+    return l.map(function(e){
+      var filas=e.turnos.map(function(t){
+        var sin=t[1]==="Sin asignar";
+        return '<li><span>'+esc(t[0])+'</span><strong'+(sin?' class="sin"':'')+'>'+esc(t[1])+'</strong></li>';
+      }).join('');
+      return '<article class="discurso vmc"><p class="dia">'+esc(e.lugar)+' · '+esc(e.dia)+'</p><div class="cuerpo"><ul>'+filas+'</ul></div></article>';
+    }).join('');
+  }
+  function territorio(t){
+    if(!t)return "";
+    var out="";
+    if(t.limites){
+      var ls=String(t.limites).split("\n").filter(function(x){return x.trim();}).map(function(x){
+        var i=x.indexOf(":");
+        return "<p>"+(i>0?"<strong>"+esc(x.slice(0,i+1))+"</strong>"+esc(x.slice(i+1)):esc(x))+"</p>";
+      }).join("");
+      out+='<h3 class="sub">Límites del territorio</h3><article class="carta">'+ls+'</article>';
+    }
+    if(t.archivo)out+='<h3 class="sub">Mapa del territorio</h3><article class="carta">'+adj(t.archivo)+'</article>';
+    return out;
+  }
+  function ayuda(){
+    var dias=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],cls=["tiuna","coche","mayas","tiuna","coche","tiuna","mayas"],vals=["Tiuna","Coche","Las Mayas","Tiuna","Coche","Tiuna","Las Mayas"];
+    var filas=["Desayuno","Almuerzo","Cena","Mañana","Tarde","Noche"].map(function(r){return '<tr><td class="r">'+r+'</td>'+vals.map(function(x,i){return '<td class="'+cls[i]+'">'+x+'</td>';}).join('')+'</tr>';}).join('');
+    return '<div class="prac-wrap"><table class="ayu"><thead><tr><th>Comida y cuidado</th>'+dias.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+filas+'</tbody></table></div>';
+  }
+  function lista(d,k){return (d[k]&&d[k].length)?d[k]:[];}
+  function hoyVE(){return new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);}
+  function vigente(c){if(!c.vence)return true;return c.vence>=hoyVE();}
+  function desdeHoy(x,clave){var m=/([0-9]{2})-([0-9]{2})-([0-9]{4})/.exec(x[clave]||"");return m?(m[3]+"-"+m[2]+"-"+m[1])>=hoyVE():true;}
+  var pracDatos=[{"fecha": "Domingo 06-12-2026", "puestos": ["José Useche", "Orángel Gómez", "Hilario Pacheco", "José Mata", "Gerardo Sánchez"]}, {"fecha": "Jueves 10-12-2026", "puestos": ["Jesús Gil", "Enmanuel Sánchez", "José Mata", "Jesús Gil", "Luis Lameda"]}, {"fecha": "Domingo 13-12-2026", "puestos": ["Gabriel Useche", "José Useche", "Orángel Gómez", "Hilario Pacheco", "Benjamin Lanten"]}, {"fecha": "Jueves 17-12-2026", "puestos": ["Enmanuel Sánchez", "Santiago Gómez", "José Useche", "Benjamin Lanten", "Luis Lameda"]}, {"fecha": "Domingo 20-12-2026", "puestos": ["Eduardo Rojas", "Gerardo Sánchez", "Gabriel Useche", "Santiago Gómez", "Hilario Pacheco"]}, {"fecha": "Jueves 24-12-2026", "puestos": ["José Mata", "Gabriel Useche", "Santiago Gómez", "Luis Lameda", "Jesús Gil"]}, {"fecha": "Domingo 27-12-2026", "puestos": ["Orángel Gómez", "Eduardo Rojas", "Gerardo Sánchez", "Enmanuel Sánchez", "José Useche"]}, {"fecha": "Jueves 31-12-2026", "puestos": ["Luis Lameda", "José Mata", "Enmanuel Sánchez", "José Useche", "Santiago Gómez"]}];
+  function practicas(l){
+    if(!l.length)return "";
+    var filas=l.map(function(w){
+      var m=/([0-9]{2})-([0-9]{2})-[0-9]{4}/.exec(w.fecha);
+      var tds='<td class="d">'+esc(w.fecha.split(" ")[0])+'</td><td class="f">'+esc(m?m[1]:"")+'</td>';
+      w.puestos.forEach(function(p){tds+='<td>'+esc(p)+'</td>';});
+      return '<tr>'+tds+'</tr>';
+    }).join('');
+    return '<h3 class="sub">Diciembre 2026</h3><div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
+  }
+
+  fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var secs=[
+      ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
+      ["Arreglo de Conferencia, hospitalidad y limpieza",discursos(lista(d,"semanas").filter(function(s){return desdeHoy(s,"dia");})),"Sin conferencias por ahora."],
+      ["Grupos de Servicio / Salidas al Servicio del Campo",
+        '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
+        +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").filter(vigente).length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas").filter(vigente)):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
+      ["Arreglo de Exhibidores",exhibidores(exhDatos),"Sin información por ahora."],
+      ["Asignaciones prácticas en las reuniones",practicas(pracDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
+      ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
+      ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
+      ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente),true),"Sin cartas ni anuncios por ahora."],
+      ["Ayuda a Deyanira Vera",ayuda(),"Sin información por ahora."]
+    ];
+    var h="";
+    secs.forEach(function(s,i){
+      var n=i+1;
+      h+='<div class="item"><button class="cab" aria-expanded="false" aria-controls="p'+n+'"><span class="num">'+n+'</span><span class="tit">'+s[0]+'</span><span class="chev" aria-hidden="true"></span></button><div class="panel" id="p'+n+'" hidden>'+(s[1]||sinTexto(s[2]))+'</div></div>';
+    });
+    menu.innerHTML=h;
+    var av=lista(d,"avisos");
+    if(av.length){
+      document.getElementById("avisos").innerHTML='<p class="seccion-titulo">Avisos</p>'+av.map(function(a){
+        return '<article class="aviso"><h2 class="t">'+esc(a.titulo)+'</h2>'+(a.fecha?'<p class="fecha">'+esc(a.fecha)+'</p>':'')+(a.texto?'<p>'+esc(a.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(a.archivo)+'</article>';
+      }).join("");
+    }
+    document.getElementById("intro").textContent="Toca una sección para ver su contenido.";
+    if(d.actualizado)document.getElementById("pie").textContent="Actualizado el "+d.actualizado;
+    var avisoWeb=document.createElement("p");avisoWeb.className="seccion-titulo";avisoWeb.textContent="Esta pagina no sustituye de ninguna forma nuestra web oficial jw.org. Es solo para uso interno.";document.getElementById("pie").appendChild(avisoWeb);
+    menu.querySelectorAll(".cab").forEach(function(c){
+      c.addEventListener("click",function(){
+        var abierto=c.getAttribute("aria-expanded")==="true";
+        menu.querySelectorAll(".cab").forEach(function(x){x.setAttribute("aria-expanded","false");document.getElementById(x.getAttribute("aria-controls")).hidden=true;});
+        if(!abierto){c.setAttribute("aria-expanded","true");document.getElementById(c.getAttribute("aria-controls")).hidden=false;}
+      });
+    });
+    var hs=location.hash.replace("#","");
+    if(hs==="menu")abrir(true);
+    if(/^s[1-9]$/.test(hs)){abrir(true);menu.querySelectorAll(".cab")[+hs[1]-1].click();}
+  }).catch(function(){
+    document.getElementById("intro").textContent="No se pudo cargar la cartelera. Actualiza la página o intenta de nuevo en unos minutos.";
+  });
+})();
+</script>
+<style>
+#ev-modal{position:fixed;inset:0;background:rgba(31,58,95,.6);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:50}
+#ev-modal[hidden]{display:none}
+#ev-modal .caja{background:#fff;border:1px solid var(--borde);border-top:5px solid var(--dorado);border-radius:12px;max-width:460px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#ev-modal h2{background:var(--azul);color:#fff;font-size:1.6rem;padding:.9rem 1.1rem}
+#ev-modal .lista{padding:.6rem 1.1rem}
+#ev-modal .ev{padding:.9rem 0;border-bottom:1px solid var(--borde)}
+#ev-modal .ev:last-child{border-bottom:0}
+#ev-modal .ev[hidden]{display:none}
+#ev-modal .cuando{font-size:1.1rem;color:#42536a;font-weight:600}
+#ev-modal .que{font-size:1.4rem;color:var(--azul);font-weight:700;line-height:1.3;margin-top:.15rem}
+#ev-modal button{display:block;width:calc(100% - 2.2rem);margin:.4rem 1.1rem 1.1rem;padding:1rem;font:inherit;font-size:1.4rem;font-weight:700;background:var(--azul);color:#fff;border:0;border-radius:10px;cursor:pointer}
+</style>
+<div id="ev-modal" role="dialog" aria-modal="true" aria-labelledby="ev-tit">
+ <div class="caja">
+  <h2 id="ev-tit">Próximos eventos</h2>
+  <div class="lista">
+   <div class="ev" data-fin="2027-01-09"><div class="cuando">Sábado 9 de enero de 2027</div><div class="que">Asamblea de circuito - C.C. Líder</div></div>
+   <div class="ev" data-fin="2027-02-28"><div class="cuando">23 al 28 de febrero de 2027</div><div class="que">Visita a la congregación del superintendente de circuito</div></div>
+   <div class="ev" data-fin="2027-03-22"><div class="cuando">Lunes 22 de marzo de 2027</div><div class="que">Conmemoración</div></div>
+   <div class="ev" data-fin="2027-05-23"><div class="cuando">21 al 23 de mayo de 2027</div><div class="que">Asamblea regional</div></div>
+  </div>
+  <button type="button" id="ev-cerrar">Cerrar</button>
+ </div>
+</div>
+<script>
+(function(){var m=document.getElementById("ev-modal");if(!m)return;
+var hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Caracas"});var n=0;
+m.querySelectorAll(".ev").forEach(function(e){if(e.getAttribute("data-fin")<hoy)e.hidden=true;else n++;});
+if(!n){m.hidden=true;return;}
+function c(){m.hidden=true;document.body.style.overflow="";}
+document.getElementById("ev-cerrar").onclick=c;
+m.addEventListener("click",function(e){if(e.target===m)c();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")c();});
+document.body.style.overflow="hidden";})();
+</script>
+
+</body>
+</html>
