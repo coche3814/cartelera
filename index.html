@@ -209,8 +209,8 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     return out;
   }
   function ayuda(){
-    var dias=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],c=["Tiuna","Coche","Las Mayas","Tiuna","Coche","Tiuna"],k={"Tiuna":"tiuna","Coche":"coche","Las Mayas":"mayas"};
-    var filas=["Desayuno","Almuerzo","Cena","Mañana","Tarde","Noche"].map(function(r){return '<tr><td class="r">'+r+'</td>'+c.map(function(x){return '<td class="'+k[x]+'">'+x+'</td>';}).join('')+'</tr>';}).join('');
+    var dias=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],cls=["tiuna","coche","mayas","tiuna","coche","tiuna","mayas"],vals=["Tiuna","Coche","Las Mayas","Tiuna","Coche","Tiuna","Las Mayas"];
+    var filas=["Desayuno","Almuerzo","Cena","Mañana","Tarde","Noche"].map(function(r){return '<tr><td class="r">'+r+'</td>'+vals.map(function(x,i){return '<td class="'+cls[i]+'">'+x+'</td>';}).join('')+'</tr>';}).join('');
     return '<div class="prac-wrap"><table class="ayu"><thead><tr><th>Comida y cuidado</th>'+dias.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+filas+'</tbody></table></div>';
   }
   function lista(d,k){return (d[k]&&d[k].length)?d[k]:[];}
