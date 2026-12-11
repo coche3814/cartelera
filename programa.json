@@ -1,5 +1,5 @@
 {
-  "actualizado": "5 de diciembre de 2026",
+  "actualizado": "10 de diciembre de 2026",
   "cartas": [
     {
       "titulo": "Aviso de la visita del superintendente de circuito",
@@ -28,6 +28,12 @@
       "titulo": "Anuncios y recordatorios",
       "fecha": "Diciembre de 2026",
       "archivo": "/media/7-6-anuncios-recordatorios-dic2026.jpg"
+    }
+  ],
+  "cuentas": [
+    {
+      "mes": "Noviembre de 2026",
+      "archivo": "/media/1-cuentas-noviembre-2026.jpg"
     }
   ],
   "organigrama": [
