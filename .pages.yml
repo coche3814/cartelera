@@ -30,6 +30,13 @@ content:
           - { name: vence, label: "Vence el (opcional; el anuncio se oculta al día siguiente)", type: date }
           - { name: texto, label: Texto o resumen (opcional), type: text }
           - { name: archivo, label: Archivo PDF o imagen (opcional), type: file }
+      - name: cuentas
+        label: Anuncio mensual de cuentas de la congregación (el más reciente primero)
+        type: object
+        list: true
+        fields:
+          - { name: mes, label: Mes del informe (ej. Noviembre de 2026), type: string }
+          - { name: archivo, label: Imagen del anuncio, type: file }
       - name: organigrama
         label: Organigrama de la congregación
         type: object
