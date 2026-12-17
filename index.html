@@ -83,6 +83,10 @@ h2.t{font-size:1.08rem;color:var(--azul);margin-bottom:.2rem}
 .prac td.d{font-weight:700;color:var(--azul)}
 .prac td.f{color:#42536a}
 
+.donar{background:#fff;border:1px solid var(--borde);border-top:3px solid var(--dorado);border-radius:8px;padding:.55rem .55rem .3rem;box-shadow:0 1px 3px rgba(31,58,95,.08)}
+.donar h2.t{margin:.1rem .2rem .5rem}
+.donar a{display:block}
+.donar img{display:block;width:100%;height:auto;border:1px solid var(--borde);border-radius:4px}
 main{max-width:760px;margin:0 auto;padding:1rem}
 #menu:not([hidden]){margin-top:14vh}
 body{background:radial-gradient(circle at 0% 0%,rgba(31,58,95,.07) 0,rgba(31,58,95,0) 38%),radial-gradient(circle at 100% 100%,rgba(31,58,95,.08) 0,rgba(31,58,95,0) 42%),linear-gradient(180deg,#e3ecf7 0%,#f4f8fc 55%,#ffffff 100%) fixed;min-height:100vh}
@@ -222,6 +226,10 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     return '<h3 class="sub">Diciembre 2026</h3><div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
   }
 
+  function donar(img){
+    var u=esc(url(img));
+    return '<article class="donar"><h2 class="t">Donaciones para la obra mundial</h2><a href="'+u+'" target="_blank" rel="noopener" aria-label="Ampliar la imagen"><img src="'+u+'" alt="Donaciones para la obra mundial: dinero móvil, cuenta Mercantil"></a></article>';
+  }
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var secs=[
       ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
@@ -234,7 +242,8 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       ["Organigrama de la congregación",organigrama(lista(d,"organigrama")),"Sin información por ahora."],
       ["Territorio de la Congregación",territorio(d.territorio),"Sin información por ahora."],
       ["Cartas y anuncios",cartas(lista(d,"cartas").filter(vigente),true),"Sin cartas ni anuncios por ahora."],
-      ["Anuncio Mensual de cuentas de la congregación",cuentas(lista(d,"cuentas")),"Sin información por ahora."]
+      ["Anuncio Mensual de cuentas de la congregación",cuentas(lista(d,"cuentas")),"Sin información por ahora."],
+      ["DONAR",donar("media/donaciones-obra-mundial-mercantil.jpg"),"Sin información por ahora."]
     ];
     var h="";
     secs.forEach(function(s,i){
