@@ -2,6 +2,12 @@
   "actualizado": "27 de diciembre de 2026",
   "cartas": [
     {
+      "titulo": "Eventos y asignaciones teocráticas",
+      "fecha": "Enero a mayo de 2027",
+      "vence": "2027-05-23",
+      "archivo": "/media/calendario-eventos-teocraticos-ene-may2027.jpg"
+    },
+    {
       "titulo": "Aviso de la visita del superintendente de circuito",
       "fecha": "Visita: 23 al 28 de febrero de 2027",
       "vence": "2027-02-28",
