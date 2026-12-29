@@ -232,5 +232,8 @@
    "lector": "Eduardo Rojas",
    "limpieza": "Grupo #1"
   }
- ]
+ ],
+ "arregloConferenciaCarta": {
+  "archivo": "/media/arreglo_conferencias_enero_2027_carta.png"
+ }
 }
