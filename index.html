@@ -139,7 +139,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   hamb.addEventListener("click",function(){abrir(menu.hidden);});
   function discursos(l){
     return l.map(function(s){
-      return '<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
+      return '<article class="discurso"><p class="dia">'+esc(s.dia)+'</p><div class="cuerpo"><p class="tema">'+esc(s.tema)+(s.conferencia?' <span style="font-weight:400;color:#6b7a8d;font-size:.8em">\u00b7 Conferencia #'+esc(s.conferencia)+'</span>':'')+'</p><p class="orador"><strong>'+esc(s.orador)+'</strong>'+(s.congregacion?' · Congregación '+esc(s.congregacion):'')+'</p><div class="asignaciones"><p>Arreglo de hospitalidad: <strong>'+esc(s.hospitalidad)+'</strong></p><p>Preside: <strong>'+esc(s.preside)+'</strong></p><p>Lector de La Atalaya: <strong>'+esc(s.lector)+'</strong></p><p>Limpieza general: <strong>'+esc(s.limpieza)+'</strong></p></div></div></article>';
     }).join("");
   }
   function cartas(l,pdf){

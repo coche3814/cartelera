@@ -1,232 +1,236 @@
 {
-  "actualizado": "27 de diciembre de 2026",
-  "cartas": [
-    {
-      "titulo": "Eventos y asignaciones teocráticas",
-      "fecha": "Enero a mayo de 2027",
-      "vence": "2027-05-23",
-      "archivo": "/media/calendario-eventos-teocraticos-ene-may2027.jpg"
-    },
-    {
-      "titulo": "Aviso de la visita del superintendente de circuito",
-      "fecha": "Visita: 23 al 28 de febrero de 2027",
-      "vence": "2027-02-28",
-      "archivo": "/media/1-aviso-visita-superintendente-circuito.jpg"
-    },
-    {
-      "titulo": "Asignación de asamblea regional",
-      "fecha": "Asamblea: 21 al 23 de mayo de 2027",
-      "vence": "2027-05-23",
-      "archivo": "/media/3-anuncio-asamblea-regional-21al23may2027.jpg"
-    },
-    {
-      "titulo": "Arreglos de almuerzo para la Escuela del Servicio de Precursor 2026 en Coche",
-      "fecha": "Escuela: 21 al 26 de diciembre de 2026",
-      "vence": "2026-12-26",
-      "archivo": "/media/4-anuncio-almuerzo-escuela-precursor-coche-dic2026.jpg"
-    },
-    {
-      "titulo": "Anuncio para las congregaciones",
-      "fecha": "30 de noviembre de 2026",
-      "archivo": "/media/6-5-anuncio-jw-library-30nov2026.jpg"
-    },
-    {
-      "titulo": "Anuncios y recordatorios",
-      "fecha": "Diciembre de 2026",
-      "archivo": "/media/7-6-anuncios-recordatorios-dic2026.jpg"
-    }
-  ],
-  "cuentas": [
-    {
-      "mes": "Noviembre de 2026",
-      "archivo": "/media/8-cuentas-noviembre-2026.jpg"
-    }
-  ],
-  "organigrama": [
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Secretario",
-      "nombre": "Eduardo Rojas"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Consejero Aux",
-      "nombre": "—"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Conductor de la Atalaya",
-      "nombre": "Edikson Barrera"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Sup. Vida y Ministerio",
-      "nombre": "Eduardo Rojas"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Auxiliar del C/Atalaya",
-      "nombre": "—"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Sup. de Servicio",
-      "nombre": "Edikson Barrera"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "Arreglo de Conferencias",
-      "nombre": "Orángel Gómez\nAux: Gabriel Useche"
-    },
-    {
-      "seccion": "Responsabilidades de ancianos y siervos ministeriales",
-      "cargo": "CCA",
-      "nombre": "Orángel Gómez"
-    },
-    {
-      "seccion": "Siervos ministeriales",
-      "cargo": "1",
-      "nombre": "Gabriel Useche"
-    },
-    {
-      "seccion": "Siervos ministeriales",
-      "cargo": "2",
-      "nombre": "Hilario Pacheco"
-    },
-    {
-      "seccion": "Superintendentes y auxiliares de grupos",
-      "cargo": "1",
-      "nombre": "Edikson Barrera - Gabriel Useche"
-    },
-    {
-      "seccion": "Superintendentes y auxiliares de grupos",
-      "cargo": "2",
-      "nombre": "Eduardo Rojas - Hilario Pacheco"
-    },
-    {
-      "seccion": "Superintendentes y auxiliares de grupos",
-      "cargo": "3",
-      "nombre": "Gerardo Sánchez - Orángel Gómez"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Cartelera",
-      "nombre": "Orángel Gómez"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Pubs.",
-      "nombre": "José Useche"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Sonido",
-      "nombre": "Enmanuel Sánchez\nGabriel Useche"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Mantenimiento",
-      "nombre": "José Mata"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Cuentas",
-      "nombre": "José Useche"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Territorios",
-      "nombre": "Gerardo Sánchez\nHilario Pacheco"
-    },
-    {
-      "seccion": "Responsabilidades en los departamentos",
-      "cargo": "Acomodadores",
-      "nombre": "José Gregorio Mata"
-    }
-  ],
-  "grupos": [
-    {
-      "nombre": "Grupo 1",
-      "encargado": "Edikson Barrera",
-      "auxiliar": "Gabriel Useche",
-      "territorio": "Res. Hipódromo\nRes. La Rinconada",
-      "integrantes": "Natacha de Barrera\nAna Uzcátegui\nJaneth Useche\nJosé Useche\nMercedes de Useche\nFlor de Cedeño\nJosmar Blanco\nCelia Moreno\nKarina Mendoza\nSilvia González\nYusmely Rangel\nMirna Figuera\nHaydee de Lizardo\nBelkis Montero\nJosefa Bravo\nElpidio Jesús Gil\nLedys Terán\nMarleni Salas\nYosmary Díaz"
-    },
-    {
-      "nombre": "Grupo 2",
-      "encargado": "Eduardo Rojas",
-      "auxiliar": "Hilario Pacheco",
-      "territorio": "Cacique Tiuna",
-      "integrantes": "Yenifer de Rojas\nEwuanyeli Rojas\nLucy León\nCarmen Rangel\nBeatriz de las Salas\nMaría de Duarte\nGénesis Sánchez\nEnmanuel Sánchez\nIrene de Pacheco\nHilario Pacheco\nJerry La Cruz\nMiriam Argueta\nJesús Ruíz\nAlwin De Ruíz\nBenjamin Lanten\nSamuel Lanten\nAsly Machado\nMaryuri de Machado\nEdita Vivas\nAna Oviedo de Oropeza"
-    },
-    {
-      "nombre": "Grupo 3",
-      "encargado": "Gerardo Sánchez",
-      "auxiliar": "Orángel Gómez",
-      "territorio": "El Estanque",
-      "integrantes": "Santiago Gómez\nJenny de Gómez\nCarmen Andrade\nAngelica de Blanco\nClarisa Blanco\nDalia de Blanco\nMagalys Camacho\nRosa Carrillo\nJaneth Dumont\nNancy de Fermín\nGardenia de Mata\nJosé Gregorio Mata\nMaribel de Nuñez\nRebeca Quijada\nAraceli de Sánchez\nAna Tovar\nMaría Ayala\nJeanete Cedeño\nBeatriz de Colmenares\nElayne de Gimenez\nJazmín Ramírez\nLuis Lameda\nTeodomira Linares"
-    }
-  ],
-  "salidas": [
-    {
-      "titulo": "Servicio del campo del 28/12/26 al 03/01/27",
-      "archivo": "/media/servicio-campo-28dic2026-03ene2027.jpg"
-    }
-  ],
-  "territorio": {
-    "limites": "Norte: Carretera Panamericana, Calle El Estanque, Av. Principal de Cochecito, Av. Guzmán Blanco, Calle 3, Av. Intercomunal del Valle.\nEste: Troncal 1, Autopista Valle - Coche.\nSur: Distribuidor La Rinconada, Calle al Poliedro.\nOeste: Carretera Panamericana.",
-    "archivo": "/media/territorio-congregacion-coche.jpg"
+ "actualizado": "28 de diciembre de 2026",
+ "cartas": [
+  {
+   "titulo": "Eventos y asignaciones teocráticas",
+   "fecha": "Enero a mayo de 2027",
+   "vence": "2027-05-23",
+   "archivo": "/media/calendario-eventos-teocraticos-ene-may2027.jpg"
   },
-  "semanas": [
-    {
-      "dia": "Domingo 29-11-2026",
-      "tema": "Mantengamos nuestra confianza firme hasta el fin",
-      "orador": "Marco Márquez",
-      "congregacion": "Los Cedros",
-      "hospitalidad": "Grupo #3",
-      "preside": "Gerardo Sánchez",
-      "lector": "José Useche",
-      "limpieza": "Grupo #1"
-    },
-    {
-      "dia": "Domingo 06-12-2026",
-      "tema": "¿Está este mundo destinado a la destrucción?",
-      "orador": "Juan José Cedeño",
-      "congregacion": "El Estanque",
-      "hospitalidad": "Grupo #1",
-      "preside": "Edikson Barrera",
-      "lector": "Enmanuel Sánchez",
-      "limpieza": "Grupo #2"
-    },
-    {
-      "dia": "Domingo 13-12-2026",
-      "tema": "Medite en la palabra de Jehová y su creación",
-      "orador": "David Barrios",
-      "congregacion": "Sarria",
-      "hospitalidad": "Grupo #2",
-      "preside": "Eduardo Rojas",
-      "lector": "Santiago Gómez",
-      "limpieza": "Grupo #3"
-    },
-    {
-      "dia": "Domingo 20-12-2026",
-      "tema": "Las responsabilidades y recompensas que tienen los padres",
-      "orador": "Erickson Infante",
-      "congregacion": "Los Cedros",
-      "hospitalidad": "Grupo #3",
-      "preside": "Orángel Gómez",
-      "lector": "José Useche",
-      "limpieza": "Grupo #1"
-    },
-    {
-      "dia": "Domingo 27-12-2026",
-      "tema": "¿Anda usted por el camino que lleva a la vida eterna?",
-      "orador": "Edyson Flores",
-      "congregacion": "San José de los Altos",
-      "hospitalidad": "Grupo #1",
-      "preside": "Hilario Pacheco",
-      "lector": "José Mata",
-      "limpieza": "Grupo #2"
-    }
-  ]
+  {
+   "titulo": "Aviso de la visita del superintendente de circuito",
+   "fecha": "Visita: 23 al 28 de febrero de 2027",
+   "vence": "2027-02-28",
+   "archivo": "/media/1-aviso-visita-superintendente-circuito.jpg"
+  },
+  {
+   "titulo": "Asignación de asamblea regional",
+   "fecha": "Asamblea: 21 al 23 de mayo de 2027",
+   "vence": "2027-05-23",
+   "archivo": "/media/3-anuncio-asamblea-regional-21al23may2027.jpg"
+  },
+  {
+   "titulo": "Arreglos de almuerzo para la Escuela del Servicio de Precursor 2026 en Coche",
+   "fecha": "Escuela: 21 al 26 de diciembre de 2026",
+   "vence": "2026-12-26",
+   "archivo": "/media/4-anuncio-almuerzo-escuela-precursor-coche-dic2026.jpg"
+  },
+  {
+   "titulo": "Anuncio para las congregaciones",
+   "fecha": "30 de noviembre de 2026",
+   "archivo": "/media/6-5-anuncio-jw-library-30nov2026.jpg"
+  },
+  {
+   "titulo": "Anuncios y recordatorios",
+   "fecha": "Diciembre de 2026",
+   "archivo": "/media/7-6-anuncios-recordatorios-dic2026.jpg"
+  }
+ ],
+ "cuentas": [
+  {
+   "mes": "Noviembre de 2026",
+   "archivo": "/media/8-cuentas-noviembre-2026.jpg"
+  }
+ ],
+ "organigrama": [
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Secretario",
+   "nombre": "Eduardo Rojas"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Consejero Aux",
+   "nombre": "—"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Conductor de la Atalaya",
+   "nombre": "Edikson Barrera"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Sup. Vida y Ministerio",
+   "nombre": "Eduardo Rojas"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Auxiliar del C/Atalaya",
+   "nombre": "—"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Sup. de Servicio",
+   "nombre": "Edikson Barrera"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "Arreglo de Conferencias",
+   "nombre": "Orángel Gómez\nAux: Gabriel Useche"
+  },
+  {
+   "seccion": "Responsabilidades de ancianos y siervos ministeriales",
+   "cargo": "CCA",
+   "nombre": "Orángel Gómez"
+  },
+  {
+   "seccion": "Siervos ministeriales",
+   "cargo": "1",
+   "nombre": "Gabriel Useche"
+  },
+  {
+   "seccion": "Siervos ministeriales",
+   "cargo": "2",
+   "nombre": "Hilario Pacheco"
+  },
+  {
+   "seccion": "Superintendentes y auxiliares de grupos",
+   "cargo": "1",
+   "nombre": "Edikson Barrera - Gabriel Useche"
+  },
+  {
+   "seccion": "Superintendentes y auxiliares de grupos",
+   "cargo": "2",
+   "nombre": "Eduardo Rojas - Hilario Pacheco"
+  },
+  {
+   "seccion": "Superintendentes y auxiliares de grupos",
+   "cargo": "3",
+   "nombre": "Gerardo Sánchez - Orángel Gómez"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Cartelera",
+   "nombre": "Orángel Gómez"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Pubs.",
+   "nombre": "José Useche"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Sonido",
+   "nombre": "Enmanuel Sánchez\nGabriel Useche"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Mantenimiento",
+   "nombre": "José Mata"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Cuentas",
+   "nombre": "José Useche"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Territorios",
+   "nombre": "Gerardo Sánchez\nHilario Pacheco"
+  },
+  {
+   "seccion": "Responsabilidades en los departamentos",
+   "cargo": "Acomodadores",
+   "nombre": "José Gregorio Mata"
+  }
+ ],
+ "grupos": [
+  {
+   "nombre": "Grupo 1",
+   "encargado": "Edikson Barrera",
+   "auxiliar": "Gabriel Useche",
+   "territorio": "Res. Hipódromo\nRes. La Rinconada",
+   "integrantes": "Natacha de Barrera\nAna Uzcátegui\nJaneth Useche\nJosé Useche\nMercedes de Useche\nFlor de Cedeño\nJosmar Blanco\nCelia Moreno\nKarina Mendoza\nSilvia González\nYusmely Rangel\nMirna Figuera\nHaydee de Lizardo\nBelkis Montero\nJosefa Bravo\nElpidio Jesús Gil\nLedys Terán\nMarleni Salas\nYosmary Díaz"
+  },
+  {
+   "nombre": "Grupo 2",
+   "encargado": "Eduardo Rojas",
+   "auxiliar": "Hilario Pacheco",
+   "territorio": "Cacique Tiuna",
+   "integrantes": "Yenifer de Rojas\nEwuanyeli Rojas\nLucy León\nCarmen Rangel\nBeatriz de las Salas\nMaría de Duarte\nGénesis Sánchez\nEnmanuel Sánchez\nIrene de Pacheco\nHilario Pacheco\nJerry La Cruz\nMiriam Argueta\nJesús Ruíz\nAlwin De Ruíz\nBenjamin Lanten\nSamuel Lanten\nAsly Machado\nMaryuri de Machado\nEdita Vivas\nAna Oviedo de Oropeza"
+  },
+  {
+   "nombre": "Grupo 3",
+   "encargado": "Gerardo Sánchez",
+   "auxiliar": "Orángel Gómez",
+   "territorio": "El Estanque",
+   "integrantes": "Santiago Gómez\nJenny de Gómez\nCarmen Andrade\nAngelica de Blanco\nClarisa Blanco\nDalia de Blanco\nMagalys Camacho\nRosa Carrillo\nJaneth Dumont\nNancy de Fermín\nGardenia de Mata\nJosé Gregorio Mata\nMaribel de Nuñez\nRebeca Quijada\nAraceli de Sánchez\nAna Tovar\nMaría Ayala\nJeanete Cedeño\nBeatriz de Colmenares\nElayne de Gimenez\nJazmín Ramírez\nLuis Lameda\nTeodomira Linares"
+  }
+ ],
+ "salidas": [
+  {
+   "titulo": "Servicio del campo del 28/12/26 al 03/01/27",
+   "archivo": "/media/servicio-campo-28dic2026-03ene2027.jpg"
+  }
+ ],
+ "territorio": {
+  "limites": "Norte: Carretera Panamericana, Calle El Estanque, Av. Principal de Cochecito, Av. Guzmán Blanco, Calle 3, Av. Intercomunal del Valle.\nEste: Troncal 1, Autopista Valle - Coche.\nSur: Distribuidor La Rinconada, Calle al Poliedro.\nOeste: Carretera Panamericana.",
+  "archivo": "/media/territorio-congregacion-coche.jpg"
+ },
+ "semanas": [
+  {
+   "dia": "Domingo 03-01-2027",
+   "tema": "¿Cómo podemos ser pacíficos en un mundo violento?",
+   "conferencia": "65",
+   "orador": "Orángel Gómez",
+   "congregacion": "Coche",
+   "hospitalidad": "Grupo #2",
+   "preside": "Gerardo Sánchez",
+   "lector": "Enmanuel Sánchez",
+   "limpieza": "Grupo #3"
+  },
+  {
+   "dia": "Domingo 10-01-2027",
+   "tema": "El mundo que nos rodea prueba que Dios existe",
+   "conferencia": "4",
+   "orador": "Gabriel Useche",
+   "congregacion": "Coche",
+   "hospitalidad": "Grupo #3",
+   "preside": "Edikson Barrera",
+   "lector": "Santiago Gómez",
+   "limpieza": "Grupo #1"
+  },
+  {
+   "dia": "Domingo 17-01-2027",
+   "tema": "¿Escapará usted de lo que le espera a este mundo?",
+   "conferencia": "87",
+   "orador": "Edikson Barrera",
+   "congregacion": "Coche",
+   "hospitalidad": "Grupo #1",
+   "preside": "Eduardo Rojas",
+   "lector": "José Useche",
+   "limpieza": "Grupo #2"
+  },
+  {
+   "dia": "Domingo 24-01-2027",
+   "tema": "Evento especial: transmisión desde la Sucursal La Victoria",
+   "orador": "Se ve en el Salón del Reino de Coche",
+   "congregacion": "",
+   "hospitalidad": "—",
+   "preside": "—",
+   "lector": "—",
+   "limpieza": "Grupo #3"
+  },
+  {
+   "dia": "Domingo 31-01-2027",
+   "tema": "¿Ha encontrado usted una perla muy valiosa?",
+   "conferencia": "79",
+   "orador": "Sergio Barrios",
+   "congregacion": "Longaray",
+   "hospitalidad": "Grupo #3",
+   "preside": "Hilario Pacheco",
+   "lector": "Eduardo Rojas",
+   "limpieza": "Grupo #1"
+  }
+ ]
 }
