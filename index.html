@@ -152,6 +152,10 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       return '<article class="carta"><h2 class="t">'+esc(c.titulo)+'</h2>'+(c.fecha?'<p class="fecha">'+esc(c.fecha)+'</p>':'')+(c.texto?'<p>'+esc(c.texto).replace(/\n/g,"<br>")+'</p>':'')+adj(c.archivo)+(pdf?pdfbtn(c.archivo):'')+'</article>';
     }).join("");
   }
+  function imagenConferencia(h){
+    if(!h||!h.archivo)return "";
+    return '<article class="carta">'+adj(h.archivo)+pdfbtn(h.archivo)+'</article>';
+  }
   function organigrama(l){
     var ult=null,out="",abierto=false;
     l.forEach(function(o){
@@ -236,9 +240,11 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
     return '<article class="donar"><h2 class="t">Donaciones para la obra mundial</h2><a href="'+u+'" target="_blank" rel="noopener" aria-label="Ampliar la imagen"><img src="'+u+'" alt="Donaciones para la obra mundial: dinero móvil, cuenta Mercantil"></a></article>';
   }
   fetch("programa.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var semanasConferencia=lista(d,"semanas").filter(function(s){return desdeHoy(s,"dia");});
+    var contenidoConferencia=discursos(semanasConferencia)+(semanasConferencia.length?imagenConferencia(d.arregloConferenciaCarta):"");
     var secs=[
       ["Asignaciones de Vida y Ministerio Cristianos",vmc(vmcDatos.filter(function(w){return desdeHoy(w,"fecha");})),"Sin información por ahora."],
-      ["Arreglo de Conferencia, hospitalidad y limpieza",discursos(lista(d,"semanas").filter(function(s){return desdeHoy(s,"dia");})),"Sin conferencias por ahora."],
+      ["Arreglo de Conferencia, hospitalidad y limpieza",contenidoConferencia,"Sin conferencias por ahora."],
       ["Grupos de Servicio / Salidas al Servicio del Campo",
         '<h3 class="sub">Grupos de servicio</h3>'+(lista(d,"grupos").length?grupos(lista(d,"grupos")):sinTexto("Sin información por ahora."))
         +'<details class="grupo" style="margin-top:1rem"><summary><span class="gnom">Salidas al Servicio del Campo</span><span class="gsup">'+(lista(d,"salidas").filter(vigente).length?'Toca para ver':'Sin información por ahora')+'</span></summary><div class="gsal">'+(lista(d,"salidas").length?cartas(lista(d,"salidas").filter(vigente)):sinTexto("Sin información por ahora."))+'</div></details>',"Sin información por ahora."],
