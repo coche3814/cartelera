@@ -223,7 +223,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
   function hoyVE(){return new Date(Date.now()-4*3600*1000).toISOString().slice(0,10);}
   function vigente(c){if(!c.vence)return true;return c.vence>=hoyVE();}
   function desdeHoy(x,clave){var m=/([0-9]{2})-([0-9]{2})-([0-9]{4})/.exec(x[clave]||"");return m?(m[3]+"-"+m[2]+"-"+m[1])>=hoyVE():true;}
-  var pracDatos=[{"fecha": "Domingo 06-12-2026", "puestos": ["José Useche", "Orángel Gómez", "Hilario Pacheco", "José Mata", "Gerardo Sánchez"]}, {"fecha": "Jueves 10-12-2026", "puestos": ["Jesús Gil", "Enmanuel Sánchez", "José Mata", "Jesús Gil", "Luis Lameda"]}, {"fecha": "Domingo 13-12-2026", "puestos": ["Gabriel Useche", "José Useche", "Orángel Gómez", "Hilario Pacheco", "Benjamin Lanten"]}, {"fecha": "Jueves 17-12-2026", "puestos": ["Enmanuel Sánchez", "Santiago Gómez", "José Useche", "Benjamin Lanten", "Luis Lameda"]}, {"fecha": "Domingo 20-12-2026", "puestos": ["Eduardo Rojas", "Gerardo Sánchez", "Gabriel Useche", "Santiago Gómez", "Hilario Pacheco"]}, {"fecha": "Domingo 27-12-2026", "puestos": ["Orángel Gómez", "Eduardo Rojas", "Gerardo Sánchez", "Enmanuel Sánchez", "José Useche"]}, {"fecha": "Jueves 31-12-2026", "puestos": ["Luis Lameda", "José Mata", "Enmanuel Sánchez", "José Useche", "Santiago Gómez"]}];
+  var pracDatos=[{"fecha": "Domingo 03-01-2027", "puestos": ["José Mata", "Hilario Pacheco", "Santiago Gómez", "José Useche", "Gerardo Sánchez"]}, {"fecha": "Jueves 07-01-2027", "puestos": ["Eduardo Rojas", "Orángel Gómez", "Luis Lameda", "Jesús Gil", "Benjamín Lanten"]}, {"fecha": "Domingo 10-01-2027", "puestos": ["José Useche", "Gerardo Sánchez", "Hilario Pacheco", "José Mata", "Santiago Gómez"]}, {"fecha": "Jueves 14-01-2027", "puestos": ["Luis Lameda", "Eduardo Rojas", "Jesús Gil", "Benjamín Lanten", "Santiago Gómez"]}, {"fecha": "Domingo 17-01-2027", "puestos": ["Orángel Gómez", "Gerardo Sánchez", "José Mata", "Hilario Pacheco", "José Useche"]}, {"fecha": "Jueves 21-01-2027", "puestos": ["Jesús Gil", "Luis Lameda", "Orángel Gómez", "Benjamín Lanten", "Hilario Pacheco"]}, {"fecha": "Jueves 28-01-2027", "puestos": ["Eduardo Rojas", "José Useche", "Santiago Gómez", "José Mata", "Luis Lameda"]}, {"fecha": "Domingo 31-01-2027", "puestos": ["Jesús Gil", "Gerardo Sánchez", "Orángel Gómez", "Benjamín Lanten", "Hilario Pacheco"]}];
   function practicas(l){
     if(!l.length)return "";
     var filas=l.map(function(w){
@@ -232,7 +232,7 @@ footer{text-align:center;font-size:.8rem;color:#6b7a8d;padding:1rem 1rem 2rem}
       w.puestos.forEach(function(p){tds+='<td>'+esc(p)+'</td>';});
       return '<tr>'+tds+'</tr>';
     }).join('');
-    return '<h3 class="sub">Diciembre 2026</h3><div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
+    return '<h3 class="sub">ENERO 2027</h3><div class="prac-wrap"><table class="prac"><thead><tr><th>Día</th><th>Fecha</th><th>Plataforma</th><th>Acom. entrada</th><th>Acom. audit.</th><th>Microf. 1</th><th>Microf. 2</th></tr></thead><tbody>'+filas+'</tbody></table></div>';
   }
 
   function donar(img){
